@@ -1,0 +1,3879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>اختبار الجغرافيا – حوض البحر الأبيض المتوسط (الصف الخامس)</title>
+  <style>
+    /* =========================================================================
+       التنسيق الأساسي والمتجاوب بالكامل (بدون أي مكتبات خارجية)
+       ========================================================================= */
+    :root {
+      --primary: #0369a1;
+      --primary-dark: #075985;
+      --primary-light: #e0f2fe;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --emerald: #047857;
+      --emerald-light: #d1fae5;
+      --indigo: #3730a3;
+      --indigo-light: #e0e7ff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #eef6fb;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
+      color: var(--white);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #bae6fd;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-locked {
+      background: rgba(6, 78, 59, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    .pill-cloud {
+      background: rgba(30, 58, 138, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #dbeafe;
+    }
+
+    .pill-session {
+      background: rgba(30, 27, 75, 0.82);
+      border: 1px solid rgba(165, 180, 252, 0.45);
+      color: #e0e7ff;
+      font-family: monospace;
+    }
+
+    .pill-timer {
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+
+    .pill-timer.danger {
+      background: #9f1239;
+      color: #fff;
+      animation: pulseWarn 1s infinite;
+    }
+
+    .pill-violations {
+      background: #be123c;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    /* الأزرار */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .btn-amber {
+      background: #fbbf24;
+      color: #0f172a;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-amber:hover {
+      background: #f59e0b;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0369a1, #0f766e);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #075985, #115e59);
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+    }
+
+    .btn-indigo {
+      background: #4338ca;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25);
+    }
+
+    .btn-indigo:hover {
+      background: #3730a3;
+    }
+
+    .btn-rose {
+      background: #e11d48;
+      color: #fff;
+    }
+
+    .btn-rose:hover {
+      background: #be123c;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-800);
+      border: 1.5px solid var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    /* الحاوية والبطاقات */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 22px;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-card {
+      max-width: 820px;
+      margin: 12px auto;
+      padding: 28px 22px;
+    }
+
+    .tag-grade {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .welcome-desc {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      font-weight: 700;
+    }
+
+    .stat-box .val {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    .schedule-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notice-box {
+      background: var(--rose-light);
+      border: 1.5px solid #fda4af;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      color: #881337;
+    }
+
+    .notice-box strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .notice-box ul {
+      padding-right: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-300);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16);
+    }
+
+    /* بوابات الجدولة الزمنية */
+    .gate-card {
+      max-width: 680px;
+      margin: 24px auto;
+      text-align: center;
+      padding: 36px 24px;
+      border-width: 2px;
+    }
+
+    .gate-wait {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+
+    .gate-closed {
+      border-color: #e11d48;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+    }
+
+    .countdown-pill {
+      display: inline-block;
+      margin: 14px 0;
+      padding: 12px 24px;
+      border-radius: 18px;
+      background: #0f172a;
+      color: #fde047;
+      font-size: 1.65rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* شريط تقدم الطالب */
+    .exam-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .student-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .chip-teal {
+      background: var(--teal-light);
+      color: #115e59;
+    }
+
+    .chip-indigo {
+      background: var(--indigo-light);
+      color: var(--indigo);
+      font-family: monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      transition: width 0.3s ease;
+    }
+
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-nav-btn {
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-300);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .q-nav-btn.answered {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+
+    /* الخريطة التفاعلية */
+    .map-wrapper {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .map-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-canvas-box {
+      background: #d8effc;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      user-select: none;
+    }
+
+    .marker-group {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .marker-group:hover {
+      transform: scale(1.18);
+    }
+
+    .marker-group.selected circle.outer-ring {
+      stroke: #f59e0b;
+      stroke-width: 3.5;
+    }
+
+    .marker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .marker-pill-btn {
+      border: 1px solid #7dd3fc;
+      background: #fff;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .marker-pill-btn.active {
+      background: #0369a1;
+      color: #fff;
+      border-color: #0369a1;
+    }
+
+    .map-detail-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* أقسام الأسئلة */
+    .section-card {
+      background: var(--white);
+      border-radius: 22px;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 22px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 14px 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .question-item {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+    }
+
+    .question-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--slate-900);
+      margin-bottom: 12px;
+    }
+
+    .q-num-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-topic-tag {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-300);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-topic-tag.riddle-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-200);
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+    }
+
+    .option-label.checked {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+
+    .option-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--slate-300);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* شاشة النتيجة للطالب (مغلقة تماماً عن الأسئلة والحلول) */
+    .result-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--slate-200);
+      margin-bottom: 18px;
+    }
+
+    .score-circle-box {
+      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+      border: 2px solid #0284c7;
+      border-radius: 20px;
+      padding: 16px 26px;
+      text-align: center;
+      min-width: 185px;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      line-height: 1.1;
+    }
+
+    .cloud-sync-box {
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cloud-sync-pending {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .cloud-sync-ok {
+      background: #d1fae5;
+      border: 1.5px solid #10b981;
+      color: #065f46;
+    }
+
+    .cloud-sync-local {
+      background: #e0f2fe;
+      border: 1.5px solid #38bdf8;
+      color: #075985;
+    }
+
+    .sealed-report-notice {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--slate-700);
+      font-size: 0.9rem;
+    }
+
+    .review-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    th {
+      background: var(--slate-100);
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    tr.row-ok {
+      background: #f0fdf4;
+    }
+
+    tr.row-bad {
+      background: #fff1f2;
+    }
+
+    /* شاشة التحذير الحمراء الفورية لمكافحة الغش */
+    .cheat-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(136, 19, 55, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .cheat-modal {
+      background: #fff;
+      border: 4px solid #e11d48;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* نافذة إعدادات المعلم */
+    .teacher-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .teacher-modal-box {
+      background: #fff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .teacher-modal-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .teacher-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--slate-200);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .settings-section {
+      background: #f8fafc;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .settings-section h4 {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .script-code-box {
+      width: 100%;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-list {
+      padding-right: 20px;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+      margin-bottom: 12px;
+    }
+
+    .step-list li {
+      margin-bottom: 5px;
+    }
+
+    /* إشعار عائم */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="headerTitleText">اختبار الجغرافيا – حوض البحر الأبيض المتوسط</h1>
+          <p>الصف الخامس الابتدائي • 8 أقسام شاملة • تجميع العلامات السحابي</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="lockedExamBadge" class="pill-badge pill-locked hidden">🔒 اختبار معتمد</span>
+        <span id="cloudHeaderBadge" class="pill-badge pill-cloud hidden">☁️ ربط سحابي مفعّل</span>
+        <span id="sessionCodeBadge" class="pill-badge pill-session hidden">🔑 جلسة: -</span>
+        <span id="timerHeaderBadge" class="pill-badge pill-timer hidden">⏱️ <span id="timerText">25:00</span></span>
+        <span id="violationHeaderBadge" class="pill-badge pill-violations hidden">🚨 تنبيهات: <span id="violationCountText">0/3</span></span>
+        <button id="teacherSettingsOpenBtn" type="button" onclick="openTeacherModal(event)" class="btn btn-amber">
+          ⚙️ إعدادات المعلم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعار عائم -->
+  <div id="toastBox" class="toast hidden"></div>
+
+  <!-- شاشة التحذير الفورية لمكافحة الغش -->
+  <div id="cheatWarningOverlay" class="cheat-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="cheat-modal">
+      <div style="font-size: 3rem; margin-bottom: 8px;">🚨</div>
+      <h2 style="color: #be123c; font-size: 1.3rem; font-weight: 900; margin-bottom: 10px;">
+        تحذير أمني: تم رصد مخالفة لنزاهة الاختبار!
+      </h2>
+      <p id="cheatWarningDetail" style="background: #ffe4e6; border: 1px solid #fda4af; border-radius: 14px; padding: 12px; color: #881337; font-weight: 700; font-size: 0.92rem; margin-bottom: 12px;">
+        رصد النظام محاولة الخروج من نافذة الاختبار أو فتح تطبيق خارجي.
+      </p>
+      <p id="cheatWarningCounterText" style="font-weight: 900; color: #0f172a; margin-bottom: 10px;">
+        المخالفة رقم 1 من 3
+      </p>
+      <p style="font-size: 0.82rem; color: #475569; margin-bottom: 16px;">
+        عند بلوغ 3 مخالفات سيتم إغلاق الاختبار وتسليمه تلقائياً وإرسال سجل المخالفات في التقرير المشفر للمعلم.
+      </p>
+      <button id="acknowledgeCheatBtn" type="button" class="btn btn-rose" style="width: 100%; padding: 12px;">
+        أتعهد بالالتزام والعودة لإكمال الاختبار الآن
+      </button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- 0A. شاشة انتظار قبل موعد فتح الرابط -->
+    <section id="gateWaitScreen" class="card gate-card gate-wait hidden">
+      <div style="font-size: 3.2rem; margin-bottom: 10px;">⏳</div>
+      <span class="tag-grade" style="background:#fef3c7; color:#92400e;">بوابة الجدولة الزمنية للصف</span>
+      <h2 style="font-size: 1.45rem; font-weight: 900; color: #0f172a; margin-bottom: 8px;">
+        الرابط مغلق حالياً — لم يبدأ موعد الاختبار بعد
+      </h2>
+      <p style="color: #475569; font-size: 0.95rem; max-width: 520px; margin: 0 auto 12px;">
+        سيُفتح الاختبار تلقائياً فور حلول الموعد الذي حدده المعلم. يُرجى إبقاء هذه الصفحة مفتوحة.
+      </p>
+      <div id="gateOpenTimeLabel" style="font-weight: 800; color: #0369a1; font-size: 0.95rem;"></div>
+      <div class="countdown-pill" id="gateWaitCountdown">00:00:00</div>
+      <div id="gateWindowRangeLabel" style="font-size: 0.84rem; color: #64748b; font-weight: 700;"></div>
+    </section>
+
+    <!-- 0B. شاشة إغلاق نهائية بعد انتهاء نافذة الاختبار -->
+    <section id="gateClosedScreen" class="card gate-card gate-closed hidden">
+      <div style="font-size: 3.2rem; margin-bottom: 10px;">🔒</div>
+      <span class="tag-grade" style="background:#ffe4e6; color:#be123c;">انتهى الوقت المحدد للصف</span>
+      <h2 style="font-size: 1.45rem; font-weight: 900; color: #881337; margin-bottom: 10px;">
+        تم إغلاق رابط الاختبار لانتهاء الفترة الزمنية المحددة من قِبل المعلم
+      </h2>
+      <p style="color: #475569; font-size: 0.95rem; max-width: 520px; margin: 0 auto 14px;">
+        لم يعد بالإمكان الدخول أو بدء محاولة جديدة. إذا واجهت ظرفاً طارئاً، يُرجى التواصل مباشرة مع معلم المادة.
+      </p>
+      <div id="gateClosedRangeLabel" style="background:#fff1f2; border:1px solid #fda4af; border-radius:12px; padding:10px 14px; display:inline-block; font-size:0.85rem; font-weight:800; color:#881337;"></div>
+    </section>
+
+    <!-- 1. شاشة البداية للطالب -->
+    <section id="welcomeScreen" class="card welcome-card">
+      <span class="tag-grade">مادة الجغرافيا • الصف الخامس الابتدائي</span>
+      <h2 id="welcomeMainHeading" class="welcome-title">اختبار الجغرافيا – حوض البحر الأبيض المتوسط</h2>
+      <p id="welcomeInstructionsText" class="welcome-desc">
+        اقرأ كل سؤال بعناية، واستعن بالخريطة التفاعلية للتعرف على الدول والمضائق والجزر، وأجب عن أسئلة مقارنة الشمال والجنوب، وألغاز التضاريس (مَن أنا؟)، ودور الأمواج وكواسر الأمواج.
+      </p>
+
+      <div id="welcomeScheduleBanner" class="schedule-banner hidden">
+        <div>
+          <strong>🕒 نافذة الاختبار المحددة للصف:</strong>
+          <span id="welcomeScheduleText"></span>
+        </div>
+        <div id="welcomeWindowCountdown" style="font-weight:900; color:#be123c; font-variant-numeric:tabular-nums;"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="stat-box">
+          <div class="label">عدد الأسئلة</div>
+          <div id="infoTotalQuestions" class="val">30 سؤالاً</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">مدة الاختبار الفردية</div>
+          <div id="infoDurationMinutes" class="val">25 دقيقة</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">العلامة النهائية</div>
+          <div class="val">100 درجة</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">نظام الأسئلة</div>
+          <div class="val">خلط عشوائي فريد</div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>🛡️ تعليمات النزاهة والسرية:</strong>
+        <ul>
+          <li>يُسمح لكل طالب بتقديم محاولة واحدة فقط باسمه وصفه.</li>
+          <li>تتغير صياغة الأسئلة وترتيبها وترتيب خيارات الإجابة عشوائياً مع كل دخول جديد.</li>
+          <li>يُمنع الخروج من صفحة الاختبار، أو تصغير المتصفح، أو تقسيم الشاشة، أو فتح أي تطبيق خارجي أثناء الحل.</li>
+          <li>حفاظاً على نزاهة التقييم بين الطلاب، تظهر عند التسليم <strong>العلامة النهائية فقط</strong> دون عرض الأسئلة أو الإجابات.</li>
+        </ul>
+      </div>
+
+      <form id="studentStartForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentFullName">الاسم الكامل للطالب / الطالبة <span style="color:#be123c">*</span></label>
+            <input id="studentFullName" type="text" class="form-control" required placeholder="اكتب اسمك الثلاثي أو الرباعي هنا..." />
+          </div>
+          <div class="form-group">
+            <label for="studentClassSelect">اختر الصف <span style="color:#be123c">*</span></label>
+            <select id="studentClassSelect" class="form-control" required>
+              <option value="" disabled selected>-- اختر صفك من القائمة --</option>
+              <option value="خامس السلام">خامس السلام</option>
+              <option value="خامس الأمل">خامس الأمل</option>
+              <option value="خامس التفاهم">خامس التفاهم</option>
+              <option value="خامس التسامح">خامس التسامح</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 8px;">
+          <button id="fullscreenBtn" type="button" class="btn btn-outline">⛶ ملء الشاشة</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1; max-width: 310px; padding: 13px 22px; font-size: 1rem;">
+            ابدأ الاختبار الآن ←
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. شاشة الاختبار النشط -->
+    <section id="examScreen" class="hidden">
+
+      <!-- شريط التقدم والتنقل -->
+      <div class="card">
+        <div class="exam-status-bar">
+          <div class="student-chips">
+            <span class="chip" id="chipStudentName">الطالب: -</span>
+            <span class="chip chip-teal" id="chipStudentClass">الصف: -</span>
+            <span class="chip chip-indigo" id="chipSessionSeed">نسخة عشوائية فريدة</span>
+          </div>
+          <div id="answeredProgressText" style="font-weight: 800; font-size: 0.88rem; color: var(--primary-dark);">
+            تمت الإجابة على 0 من 30
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-fill"></div>
+        </div>
+
+        <div id="questionNavGrid" class="q-nav-grid" aria-label="التنقل السريع بين الأسئلة"></div>
+      </div>
+
+      <!-- الخريطة التفاعلية لحوض البحر الأبيض المتوسط -->
+      <div class="card">
+        <div style="margin-bottom: 14px;">
+          <span class="tag-grade" style="margin-bottom: 4px;">مرجع الخريطة التفاعلية</span>
+          <h2 style="font-size: 1.15rem; font-weight: 900;">خريطة حوض البحر الأبيض المتوسط: الدول، المضائق، قناة السويس، والجزر</h2>
+          <p style="font-size: 0.85rem; color: var(--slate-600);">اضغط على الأرقام أو الأزرار أسفل الخريطة للتعرف على المعالم الجغرافية قبل الإجابة عن أسئلة الخريطة.</p>
+        </div>
+
+        <div class="map-wrapper">
+          <div class="map-canvas-box">
+            <svg id="medMapSvg" class="map-svg" viewBox="0 0 800 440" role="img" aria-label="خريطة حوض البحر الأبيض المتوسط">
+              <!-- شبكة خطوط العرض والطول -->
+              <g stroke="#93c5fd" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.7">
+                <line x1="0" y1="110" x2="800" y2="110" />
+                <line x1="0" y1="220" x2="800" y2="220" />
+                <line x1="0" y1="330" x2="800" y2="330" />
+                <line x1="200" y1="0" x2="200" y2="440" />
+                <line x1="400" y1="0" x2="400" y2="440" />
+                <line x1="600" y1="0" x2="600" y2="440" />
+              </g>
+
+              <!-- تسميات القارات والمحيط -->
+              <text x="275" y="48" fill="#1e3a8a" font-size="19" font-weight="900" text-anchor="middle">قارة أوروبا</text>
+              <text x="615" y="96" fill="#1e3a8a" font-size="18" font-weight="900" text-anchor="middle">قارة آسيا</text>
+              <text x="290" y="405" fill="#78350f" font-size="19" font-weight="900" text-anchor="middle">قارة أفريقيا</text>
+              <text x="56" y="220" fill="#0369a1" font-size="13" font-weight="800" text-anchor="middle">المحيط</text>
+              <text x="56" y="238" fill="#0369a1" font-size="13" font-weight="800" text-anchor="middle">الأطلسي</text>
+
+              <!-- البحر الأسود -->
+              <ellipse cx="600" cy="112" rx="58" ry="20" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+              <text x="600" y="116" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">البحر الأسود</text>
+
+              <!-- دول شمال المتوسط (أوروبا) -->
+              <path d="M 105 135 L 205 130 L 215 195 L 175 225 L 118 212 L 105 170 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="158" y="176" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">إسبانيا</text>
+
+              <path d="M 205 130 L 285 95 L 305 155 L 255 182 L 215 170 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="255" y="140" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">فرنسا</text>
+
+              <!-- إيطاليا وجزيرة صقلية -->
+              <path d="M 310 140 L 355 135 L 372 175 L 408 215 L 395 228 L 365 195 L 340 185 L 315 170 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="352" y="166" fill="#92400e" font-size="11" font-weight="800" text-anchor="middle">إيطاليا</text>
+              <polygon points="355,233 386,232 375,248" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+
+              <!-- اليونان وجزيرة كريت -->
+              <path d="M 445 165 L 495 160 L 502 208 L 475 222 L 452 200 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="475" y="190" fill="#92400e" font-size="11" font-weight="800" text-anchor="middle">اليونان</text>
+              <rect x="468" y="233" width="34" height="8" rx="4" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+
+              <!-- تركيا وبلاد الشام وجزيرة قبرص -->
+              <path d="M 515 148 L 665 142 L 675 192 L 525 196 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+              <text x="595" y="174" fill="#854d0e" font-size="13" font-weight="900" text-anchor="middle">تركيا</text>
+
+              <ellipse cx="618" cy="218" rx="16" ry="7" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+
+              <path d="M 655 196 L 690 196 L 692 290 L 656 290 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+              <text x="674" y="244" fill="#854d0e" font-size="11" font-weight="800" text-anchor="middle" transform="rotate(-90 674 244)">بلاد الشام</text>
+
+              <!-- دول جنوب المتوسط (شمال أفريقيا) -->
+              <path d="M 95 245 L 175 245 L 182 325 L 95 315 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+              <text x="140" y="285" fill="#9a3412" font-size="12" font-weight="800" text-anchor="middle">المغرب</text>
+
+              <path d="M 182 248 L 285 248 L 285 355 L 182 345 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+              <text x="232" y="295" fill="#9a3412" font-size="12" font-weight="800" text-anchor="middle">الجزائر</text>
+
+              <path d="M 285 245 L 315 242 L 312 285 L 285 285 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+              <text x="299" y="268" fill="#9a3412" font-size="10" font-weight="800" text-anchor="middle">تونس</text>
+
+              <path d="M 315 265 L 445 265 L 445 355 L 315 355 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+              <text x="380" y="305" fill="#9a3412" font-size="12" font-weight="800" text-anchor="middle">ليبيا</text>
+
+              <path d="M 445 265 L 555 265 L 555 355 L 445 355 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+              <text x="498" y="314" fill="#9a3412" font-size="13" font-weight="900" text-anchor="middle">مصر</text>
+
+              <!-- نهر النيل والدلتا -->
+              <path d="M 518 355 L 516 286" stroke="#0284c7" stroke-width="3" fill="none" />
+              <polygon points="516,286 502,266 530,266" fill="#4ade80" stroke="#15803d" stroke-width="1.5" />
+
+              <!-- سيناء والبحر الأحمر -->
+              <path d="M 555 265 L 590 265 L 580 302 L 555 288 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+              <path d="M 558 302 L 585 305 L 625 415 L 595 418 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5" />
+              <text x="622" y="365" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">البحر الأحمر</text>
+
+              <text x="415" y="214" fill="#0369a1" font-size="15" font-weight="900" text-anchor="middle" opacity="0.9">البحر الأبيض المتوسط</text>
+
+              <!-- طبقة العلامات المرقمة -->
+              <g id="mapMarkersLayer"></g>
+            </svg>
+
+            <div id="mapMarkerButtons" class="marker-pills"></div>
+          </div>
+
+          <div class="map-detail-card">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <span id="markerNumLabel" style="background:#0369a1; color:#fff; font-weight:900; padding:4px 12px; border-radius:999px; font-size:0.82rem;">المعلم رقم 1</span>
+                <span id="markerCategoryLabel" style="background:#ffe4e6; color:#be123c; font-weight:800; padding:4px 10px; border-radius:999px; font-size:0.78rem;">مضيق مائي</span>
+              </div>
+              <h3 id="markerTitleLabel" style="font-size:1.18rem; font-weight:900; color:#0f172a; margin-bottom:6px;">مضيق جبل طارق</h3>
+              <p id="markerLocationLabel" style="font-size:0.86rem; font-weight:800; color:#0369a1; margin-bottom:8px;"></p>
+              <p id="markerDescLabel" style="font-size:0.88rem; color:#334155; line-height:1.65;"></p>
+            </div>
+
+            <div style="background:#fef3c7; border:1px solid #fcd34d; border-radius:12px; padding:10px 12px; font-size:0.8rem; color:#78350f; font-weight:700; margin-top:14px;">
+              💡 تلميح: استخدم هذه العلامات المرقمة للإجابة عن أسئلة الخريطة التفاعلية.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- حاوية الأسئلة المبعثرة عشوائياً -->
+      <div id="examQuestionsContainer"></div>
+
+      <!-- زر تسليم الاختبار -->
+      <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <h3 style="font-size:1.05rem; font-weight:900;">إنهاء الاختبار وتسليم الإجابات</h3>
+          <p id="remainingQuestionsHint" style="font-size:0.85rem; color:var(--slate-600);">راجع إجاباتك جيداً قبل الضغط على زر التسليم النهائي.</p>
+        </div>
+        <button id="submitExamBtn" type="button" class="btn btn-emerald" style="padding: 13px 26px; font-size: 0.98rem;">
+          تسليم الاختبار وعرض العلامة النهائية ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة تأكيد التسليم للطالب (مغلقة تماماً عن الأسئلة والحلول) -->
+    <section id="resultScreen" class="card hidden" style="max-width: 780px; margin: 16px auto;">
+      <div class="result-hero">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span id="resultPassBadge" class="tag-grade"></span>
+            <span id="resultSessionTag" class="tag-grade" style="background:var(--indigo-light); color:var(--indigo); font-family:monospace;"></span>
+          </div>
+          <h2 style="font-size:1.45rem; font-weight:900;">تم استلام وتسجيل إجاباتك بنجاح</h2>
+          <p id="resultStudentDetails" style="font-size:0.9rem; font-weight:700; color:var(--slate-700); margin-top:4px;"></p>
+          <p id="resultVerifyCode" style="font-size:0.84rem; font-weight:800; color:#0f766e; margin-top:4px; font-family:monospace;"></p>
+        </div>
+
+        <div class="score-circle-box">
+          <div style="font-size:0.82rem; font-weight:800; color:#0369a1;">العلامة النهائية</div>
+          <div id="resultFinalScore" class="score-big">0 / 100</div>
+          <div id="resultCorrectFraction" style="font-size:0.8rem; font-weight:700; color:#0f766e;">0 من 30</div>
+        </div>
+      </div>
+
+      <!-- حالة المزامنة السحابية مع جدول المعلم -->
+      <div id="studentCloudStatusBox" class="cloud-sync-box cloud-sync-local">
+        <span id="studentCloudStatusText">💾 تم حفظ النتيجة في سجل الاختبار.</span>
+        <button id="retryCloudSyncBtn" type="button" class="btn btn-outline btn-sm hidden">🔄 إعادة محاولة الإرسال للسحابة</button>
+      </div>
+
+      <div class="info-grid">
+        <div class="stat-box">
+          <div class="label">الإجابات الصحيحة</div>
+          <div id="resStatCorrect" class="val" style="color:#047857;">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">الإجابات غير الصحيحة</div>
+          <div id="resStatWrong" class="val" style="color:#be123c;">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">الوقت المستغرق</div>
+          <div id="resStatTime" class="val">00:00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">مخالفات النزاهة</div>
+          <div id="resStatViolations" class="val">0 مخالفات</div>
+        </div>
+      </div>
+
+      <div class="sealed-report-notice">
+        <div style="font-size: 1.5rem;">🔐</div>
+        <div>
+          <strong style="display:block; color:#0f172a; margin-bottom:3px;">حماية سرية الأسئلة والإجابات:</strong>
+          حفاظاً على نزاهة الاختبار بين جميع طلاب الصف الخامس، لا يتم عرض نص الأسئلة أو الإجابات النموذجية أو تحميل تقرير الأسئلة بعد التسليم. السجل التفصيلي الكامل محفوظ لدى المعلم فقط.
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:20px; padding-top:16px; border-top:1.5px solid var(--slate-200);">
+        <button id="sendWhatsappBtn" type="button" class="btn btn-emerald" style="flex:1; min-width: 240px; padding: 12px 18px;">
+          📲 إرسال ملخص النتيجة الموثق للمعلم عبر واتساب
+        </button>
+        <button id="backToHomeBtn" type="button" class="btn btn-outline">
+          العودة إلى الصفحة الرئيسية
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. نافذة إعدادات ومتابعة المعلم -->
+  <div id="teacherModal" class="teacher-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="teacher-modal-box">
+      <div class="teacher-modal-header">
+        <div>
+          <h2 style="font-size:1.05rem; font-weight:900;">⚙️ لوحة إعدادات ومتابعة المعلم</h2>
+          <p style="font-size:0.78rem; color:#cbd5e1;">الربط السحابي (Google Sheets)، الجدولة الزمنية للصف، مدة الامتحان، وسجل نتائج جميع الطلاب</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal(event)" class="btn btn-outline btn-sm">
+          ✕ إغلاق
+        </button>
+      </div>
+
+      <div class="teacher-modal-body">
+        <!-- شاشة تسجيل دخول المعلم (بدون أي تلميح لكلمة المرور) -->
+        <div id="teacherLoginSection" style="max-width: 400px; margin: 28px auto; text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 8px;">🔐</div>
+          <h3 style="font-size: 1.2rem; font-weight: 900; margin-bottom: 6px;">تسجيل دخول المعلم</h3>
+          <p style="font-size: 0.86rem; color: var(--slate-600); margin-bottom: 16px;">
+            يرجى إدخال كلمة المرور الخاصة بالمعلم للمتابعة.
+          </p>
+          <form id="teacherLoginForm" autocomplete="off">
+            <div style="position: relative; margin-bottom: 12px;">
+              <input id="teacherPasswordInput" type="password" autocomplete="new-password" class="form-control" style="text-align: center; font-family: monospace;" placeholder="أدخل كلمة المرور..." required />
+              <button id="togglePwdBtn" type="button" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#0369a1; font-weight:800; font-size:0.78rem; cursor:pointer;">
+                إظهار
+              </button>
+            </div>
+            <p id="teacherLoginError" class="hidden" style="color:#be123c; font-weight:800; font-size:0.82rem; margin-bottom:10px;">
+              كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.
+            </p>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+              دخول لوحة المعلم
+            </button>
+          </form>
+        </div>
+
+        <!-- محتوى لوحة المعلم بعد التحقق -->
+        <div id="teacherPanelSection" class="hidden">
+          <div class="tabs-bar">
+            <button id="tabConfigBtn" type="button" class="tab-btn active">⚙️ الجدولة والإعدادات والتصدير</button>
+            <button id="tabCloudBtn" type="button" class="tab-btn">☁️ الربط السحابي (Google Sheets)</button>
+            <button id="tabLogsBtn" type="button" class="tab-btn">📊 سجل نتائج الطلاب والتفاصيل الكاملة</button>
+          </div>
+
+          <!-- تبويب 1: الجدولة والإعدادات العامة -->
+          <div id="teacherConfigTab">
+            <div class="settings-section" style="background:#eff6ff; border-color:#93c5fd;">
+              <h4>1. الجدولة الزمنية لفتح وإغلاق الرابط للصف (Scheduled Access Window)</h4>
+              <label class="switch-row">
+                <input id="cfgScheduleEnabled" type="checkbox" />
+                <span>تفعيل تحديد موعد فتح وإغلاق الرابط تلقائياً</span>
+              </label>
+
+              <div class="quick-pills">
+                <button type="button" id="presetOpen1HourBtn" class="btn btn-outline btn-sm">⏱️ فتح من الآن لمدة ساعة (1 ساعة)</button>
+                <button type="button" id="presetOpen2HoursBtn" class="btn btn-outline btn-sm">⏱️ فتح من الآن لمدة ساعتين (2 ساعة)</button>
+                <button type="button" id="presetToday5to6Btn" class="btn btn-outline btn-sm">🕔 اليوم 17:00 إلى 18:00</button>
+              </div>
+
+              <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                  <label for="cfgWindowStart">تاريخ ووقت فتح الرابط</label>
+                  <input id="cfgWindowStart" type="datetime-local" class="form-control" dir="ltr" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgWindowEnd">تاريخ ووقت إغلاق الرابط نهائياً</label>
+                  <input id="cfgWindowEnd" type="datetime-local" class="form-control" dir="ltr" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h4>2. مدة الامتحان الفردية لكل طالب ورقم واتساب المعلم</h4>
+              <div class="quick-pills">
+                <button type="button" id="presetDur25Btn" class="btn btn-outline btn-sm">25 دقيقة</button>
+                <button type="button" id="presetDur30Btn" class="btn btn-outline btn-sm">30 دقيقة</button>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cfgDuration">مدة الامتحان الفردية (بالدقائق)</label>
+                  <input id="cfgDuration" type="number" min="5" max="120" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgWhatsappPhone">رقم واتساب المعلم (بصيغة دولية مثل 972501234567)</label>
+                  <input id="cfgWhatsappPhone" type="tel" dir="ltr" class="form-control" placeholder="9725XXXXXXXX" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cfgInstructions">تعليمات الاختبار للطلاب</label>
+                <textarea id="cfgInstructions" rows="2" class="form-control" style="font-weight:600; font-size:0.88rem;"></textarea>
+              </div>
+            </div>
+
+            <div class="settings-section" style="background:#fffbeb; border-color:#fcd34d;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <h4 style="margin-bottom:0;">3. تغيير كلمة مرور المعلم (مشفرة SHA-256)</h4>
+                <button id="genStrongPasswordBtn" type="button" class="btn btn-amber btn-sm">
+                  🎲 توليد كلمة مرور قوية
+                </button>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                  <label for="cfgNewPassword">كلمة المرور الجديدة (اتركها فارغة للإبقاء على الحالية)</label>
+                  <input id="cfgNewPassword" type="text" autocomplete="off" class="form-control" style="font-family:monospace;" placeholder="أدخل كلمة مرور جديدة..." />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-top:14px;">
+              <button id="saveConfigBtn" type="button" class="btn btn-primary">
+                💾 حفظ جميع الإعدادات
+              </button>
+              <button id="exportLockedHtmlBtn" type="button" class="btn btn-emerald">
+                ⬇️ تصدير نسخة HTML مستقلة ومغلقة للطلاب
+              </button>
+            </div>
+          </div>
+
+          <!-- تبويب 2: الربط السحابي (Google Sheets) لتجميع علامات جميع الطلاب تلقائياً -->
+          <div id="teacherCloudTab" class="hidden">
+            <div class="settings-section" style="background:#eef2ff; border-color:#a5b4fc;">
+              <h4>☁️ ربط الاختبار بجدول Google Sheets لتجميع علامات جميع الطلاب تلقائياً</h4>
+              <p style="font-size:0.85rem; color:#334155; margin-bottom:12px;">
+                عند لصق رابط <strong>Google Apps Script Web App</strong> هنا وتصدير ملف HTML للطلاب، سيقوم كل طالب بإرسال علامته واسمه وصفه وتفاصيل إجاباته تلقائياً إلى جدولك السحابي فور الضغط على "تسليم الاختبار"، وتظهر جميع النتائج هنا بضغطة واحدة.
+              </p>
+
+              <div class="form-group">
+                <label for="cfgCloudSyncUrl">رابط Google Apps Script Web App URL</label>
+                <input id="cfgCloudSyncUrl" type="url" dir="ltr" class="form-control" placeholder="https://script.google.com/macros/s/....../exec" />
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                <button id="saveCloudUrlBtn" type="button" class="btn btn-indigo">
+                  💾 حفظ رابط السحابة
+                </button>
+                <button id="testCloudSyncBtn" type="button" class="btn btn-outline">
+                  🔌 اختبار الاتصال وجلب السجلات
+                </button>
+                <button id="exportLockedHtmlFromCloudBtn" type="button" class="btn btn-emerald">
+                  ⬇️ تصدير نسخة HTML للطلاب مع الرابط السحابي
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <h4 style="margin-bottom:0;">📋 خطوات إنشاء جدول Google Sheets مجاني في دقيقة واحدة:</h4>
+                <button id="copyAppsScriptBtn" type="button" class="btn btn-amber btn-sm">
+                  📋 نسخ كود Google Apps Script
+                </button>
+              </div>
+              <ol class="step-list">
+                <li>افتح <strong>Google Sheets</strong> (<span dir="ltr">sheets.google.com</span>) وأنشئ جدول بيانات جديداً وسمِّه مثلاً: <em>نتائج اختبار الجغرافيا</em>.</li>
+                <li>من القائمة العلوية اختر <strong>الإضافات (Extensions)</strong> ← ثم <strong>Apps Script</strong>.</li>
+                <li>امسح الكود الموجود والصق الكود أدناه، ثم اضغط <strong>حفظ (Save)</strong>.</li>
+                <li>اضغط <strong>نشر (Deploy)</strong> ← <strong>نشر جديد (New deployment)</strong> ← اختر النوع <strong>تطبيق ويب (Web app)</strong> ← اجعل صلاحية الوصول <strong>أي شخص (Anyone)</strong> ← انسخ الرابط الناتج وألصقه في الخانة أعلاه.</li>
+              </ol>
+
+              <textarea id="appsScriptTemplateBox" class="script-code-box" rows="12" readonly>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "اسم الطالب", "الصف", "العلامة من 100", "الإجابات الصحيحة",
+      "الوقت المستغرق", "عدد المخالفات", "رمز الجلسة", "تاريخ التسليم", "بيانات JSON الكاملة"
+    ]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.studentName || "",
+    data.studentClass || "",
+    data.score100 || 0,
+    (data.correctCount || 0) + "/" + (data.total || 30),
+    data.elapsed || "",
+    data.violations || 0,
+    data.sessionCode || "",
+    data.dateStr || "",
+    JSON.stringify(data)
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var records = [];
+  for (var i = 1; i < rows.length; i++) {
+    var jsonCol = rows[i][8];
+    if (jsonCol) {
+      try {
+        records.push(JSON.parse(jsonCol));
+      } catch (err) {}
+    } else if (rows[i][0]) {
+      records.push({
+        studentName: rows[i][0],
+        studentClass: rows[i][1],
+        score100: Number(rows[i][2]) || 0,
+        passed: (Number(rows[i][2]) || 0) >= 60,
+        elapsed: rows[i][4] || "",
+        violations: Number(rows[i][5]) || 0,
+        sessionCode: rows[i][6] || "",
+        dateStr: rows[i][7] || ""
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", records: records.reverse() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+            </div>
+          </div>
+
+          <!-- تبويب 3: سجل النتائج التفصيلي للمعلم فقط -->
+          <div id="teacherLogsTab" class="hidden">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <div>
+                <h4 style="font-weight:900;">سجل محاولات الطلاب الموحّد (سحابي + محلي)</h4>
+                <p id="logsSourceStatusText" style="font-size:0.78rem; color:#475569;">يعرض السجلات المحفوظة والواردة من Google Sheets.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button id="refreshCloudLogsBtn" type="button" class="btn btn-indigo btn-sm">🔄 تحديث النتائج من السحابة</button>
+                <button id="exportLogsCsvBtn" type="button" class="btn btn-emerald btn-sm">⬇️ تصدير Excel / CSV</button>
+                <button id="clearLogsBtn" type="button" class="btn btn-rose btn-sm">🗑️ مسح السجل المحلي</button>
+              </div>
+            </div>
+
+            <div id="teacherSummaryGrid" class="info-grid"></div>
+
+            <div class="review-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم الطالب</th>
+                    <th>الصف</th>
+                    <th>العلامة</th>
+                    <th>الوقت</th>
+                    <th>المخالفات</th>
+                    <th>رمز الجلسة</th>
+                    <th>التاريخ</th>
+                    <th>التفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherLogsTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- لوحة عرض إجابات طالب محدد للمعلم -->
+            <div id="teacherStudentDetailBox" class="settings-section hidden" style="margin-top: 16px; background:#fff;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h4 id="detailStudentHeader" style="margin:0;">تفاصيل إجابات الطالب</h4>
+                <button type="button" onclick="document.getElementById('teacherStudentDetailBox').classList.add('hidden')" class="btn btn-outline btn-sm">إغلاق التفاصيل</button>
+              </div>
+              <div id="detailStudentViolations" style="margin-bottom:10px; font-size:0.84rem; color:#be123c; font-weight:700;"></div>
+              <div class="review-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>القسم</th>
+                      <th>السؤال المعروض للطالب</th>
+                      <th>إجابة الطالب</th>
+                      <th>الإجابة الصحيحة</th>
+                      <th>الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detailStudentAnswersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. تنفيذ قياسي لخوارزمية التشفير SHA-256 (FIPS 180-4)
+     * =========================================================================
+     */
+    function utf8Encode(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(String(str));
+      }
+      const out = [];
+      const s = String(str);
+      for (let i = 0; i < s.length; i++) {
+        let code = s.charCodeAt(i);
+        if (code < 0x80) {
+          out.push(code);
+        } else if (code < 0x800) {
+          out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+        } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < s.length) {
+          const low = s.charCodeAt(++i);
+          code = 0x10000 + (((code & 0x3ff) << 10) | (low & 0x3ff));
+          out.push(
+            0xf0 | (code >> 18),
+            0x80 | ((code >> 12) & 0x3f),
+            0x80 | ((code >> 6) & 0x3f),
+            0x80 | ((code & 0x3f))
+          );
+        } else {
+          out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    function bytesToHexLower(bytes) {
+      let hex = '';
+      for (let i = 0; i < bytes.length; i++) {
+        hex += bytes[i].toString(16).padStart(2, '0');
+      }
+      return hex;
+    }
+
+    function rotr32(val, shift) {
+      return (val >>> shift) | (val << (32 - shift));
+    }
+
+    function sha256Pure(message) {
+      const K = new Uint32Array([
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ]);
+
+      const H = new Uint32Array([
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+      ]);
+
+      const msgBytes = utf8Encode(message);
+      const bitLen = msgBytes.length * 8;
+      const paddedLen = Math.ceil((msgBytes.length + 9) / 64) * 64;
+      const padded = new Uint8Array(paddedLen);
+      padded.set(msgBytes);
+      padded[msgBytes.length] = 0x80;
+
+      const view = new DataView(padded.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      const W = new Uint32Array(64);
+      for (let offset = 0; offset < paddedLen; offset += 64) {
+        for (let i = 0; i < 16; i++) {
+          W[i] = view.getUint32(offset + i * 4, false);
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr32(W[i - 15], 7) ^ rotr32(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+          const s1 = rotr32(W[i - 2], 17) ^ rotr32(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+
+        let a = H[0], b = H[1], c = H[2], d = H[3];
+        let e = H[4], f = H[5], g = H[6], h = H[7];
+
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+          const S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+
+          h = g;
+          g = f;
+          f = e;
+          e = (d + temp1) >>> 0;
+          d = c;
+          c = b;
+          b = a;
+          a = (temp1 + temp2) >>> 0;
+        }
+
+        H[0] = (H[0] + a) >>> 0;
+        H[1] = (H[1] + b) >>> 0;
+        H[2] = (H[2] + c) >>> 0;
+        H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0;
+        H[5] = (H[5] + f) >>> 0;
+        H[6] = (H[6] + g) >>> 0;
+        H[7] = (H[7] + h) >>> 0;
+      }
+
+      const outBytes = new Uint8Array(32);
+      const outView = new DataView(outBytes.buffer);
+      for (let i = 0; i < 8; i++) {
+        outView.setUint32(i * 4, H[i], false);
+      }
+      return bytesToHexLower(outBytes);
+    }
+
+    async function computeSha256(text) {
+      const clean = String(text);
+      const pureHash = sha256Pure(clean);
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+          const subtleHash = bytesToHexLower(new Uint8Array(buf));
+          if (subtleHash === pureHash) return subtleHash;
+        }
+      } catch (e) {}
+      return pureHash;
+    }
+
+    const INITIAL_TEACHER_HASH = sha256Pure('Geo5#2026');
+    const EMBEDDED_TEACHER_CONFIG = null;
+
+    /**
+     * =========================================================================
+     * 2. الخريطة التفاعلية وبنك الأسئلة الموسّع (8 أقسام × 30 بنداً × 3 صياغات = 90 سؤالاً)
+     * =========================================================================
+     */
+    const MAP_MARKERS = [
+      {
+        num: 1,
+        id: 'gibraltar',
+        x: 112,
+        y: 226,
+        category: 'مضيق مائي',
+        title: 'مضيق جبل طارق',
+        location: 'الموقع: بين إسبانيا (أوروبا) والمغرب (أفريقيا).',
+        desc: 'يربط البحر الأبيض المتوسط بالمحيط الأطلسي غرباً، وتندفع عبره التيارات البحرية السطحية لتجديد مياه المتوسط.'
+      },
+      {
+        num: 2,
+        id: 'bosphorus',
+        x: 522,
+        y: 145,
+        category: 'مضيق مائي',
+        title: 'مضيق البوسفور',
+        location: 'الموقع: شمال غرب تركيا (يفصل بين أوروبا وآسيا).',
+        desc: 'يربط البحر الأسود ببحر مرمرة، ويُعد ممراً مائياً حيوياً في شمال شرق حوض البحر المتوسط.'
+      },
+      {
+        num: 3,
+        id: 'suez',
+        x: 562,
+        y: 282,
+        category: 'قناة مائية',
+        title: 'قناة السويس',
+        location: 'الموقع: شمال شرق جمهورية مصر العربية.',
+        desc: 'ممر مائي صناعي يربط البحر الأبيض المتوسط بالبحر الأحمر جنوب شرقاً، ويختصر مسافة التجارة البحرية العالمية.'
+      },
+      {
+        num: 4,
+        id: 'sicily',
+        x: 372,
+        y: 238,
+        category: 'جزيرة',
+        title: 'جزيرة صقلية',
+        location: 'الموقع: جنوب شبه الجزيرة الإيطالية في وسط البحر المتوسط.',
+        desc: 'أكبر جزيرة في البحر الأبيض المتوسط، وتشتهر بوجود جبل إتنا البركاني النشط.'
+      },
+      {
+        num: 5,
+        id: 'crete',
+        x: 485,
+        y: 236,
+        category: 'جزيرة',
+        title: 'جزيرة كريت',
+        location: 'الموقع: جنوب اليونان في شرق البحر المتوسط.',
+        desc: 'أكبر الجزر اليونانية وتقع جنوب بحر إيجه.'
+      },
+      {
+        num: 6,
+        id: 'cyprus',
+        x: 618,
+        y: 218,
+        category: 'جزيرة',
+        title: 'جزيرة قبرص',
+        location: 'الموقع: شرق البحر الأبيض المتوسط جنوب تركيا وغرب بلاد الشام.',
+        desc: 'ثالث أكبر جزيرة في البحر الأبيض المتوسط وتتمتع بموقع استراتيجي في الحوض الشرقي.'
+      },
+      {
+        num: 7,
+        id: 'egypt_delta',
+        x: 516,
+        y: 274,
+        category: 'دلتا نهرية',
+        title: 'دلتا نهر النيل (مصر)',
+        location: 'الموقع: شمال مصر على ساحل البحر الأبيض المتوسط.',
+        desc: 'سهل فيضي مثلث الشكل تكوّن من ترسبات طمي نهر النيل عند مصبه في البحر الأبيض المتوسط.'
+      },
+      {
+        num: 8,
+        id: 'morocco',
+        x: 140,
+        y: 280,
+        category: 'دولة عربية',
+        title: 'المملكة المغربية',
+        location: 'الموقع: أقصى شمال غرب قارة أفريقيا.',
+        desc: 'تطل على البحر الأبيض المتوسط شمالاً والمحيط الأطلسي غرباً، وتمتد فيها سلسلة جبال الأطلس.'
+      }
+    ];
+
+    const QUESTION_ITEMS_POOL = [
+      // =========================================================================
+      // القسم الأول: موقع حوض البحر الأبيض المتوسط وحدوده (3 بنود)
+      // =========================================================================
+      {
+        itemId: 'sec1_01',
+        section: 'موقع المتوسط وحدوده',
+        variants: [
+          {
+            question: 'يتوسط البحر الأبيض المتوسط ثلاث قارات من قارات العالم القديم، هي:',
+            options: ['أوروبا وآسيا وأفريقيا', 'أمريكا الشمالية وأوروبا وأستراليا', 'آسيا وأستراليا وأنتاركتيكا', 'أفريقيا وأمريكا الجنوبية وآسيا'],
+            correct: 0
+          },
+          {
+            question: 'ما القارات الثلاث التي تحيط بحوض البحر الأبيض المتوسط من الشمال والشرق والجنوب؟',
+            options: ['أوروبا وآسيا وأفريقيا', 'أفريقيا وأستراليا وأوروبا', 'آسيا وأمريكا الشمالية وأفريقيا', 'أوروبا وأمريكا الجنوبية وآسيا'],
+            correct: 0
+          },
+          {
+            question: 'اكتسب البحر الأبيض المتوسط اسمه ومكانته الاستراتيجية لأنه يقع في قلب قارات:',
+            options: ['آسيا وأفريقيا وأوروبا', 'أستراليا وآسيا وأمريكا', 'أوروبا وأمريكا الشمالية والجنوبية', 'أفريقيا والقطب الجنوبي وآسيا'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec1_02',
+        section: 'موقع المتوسط وحدوده',
+        variants: [
+          {
+            question: 'تحدّ قارة أوروبا حوض البحر الأبيض المتوسط من جهة ........، بينما تحدّه قارة أفريقيا من جهة ........:',
+            options: ['الشمال — الجنوب', 'الجنوب — الشمال', 'الشرق — الغرب', 'الغرب — الشرق'],
+            correct: 0
+          },
+          {
+            question: 'تقع دول شمال أفريقيا (كمصر وليبيا وتونس والجزائر والمغرب) بالنسبة للبحر المتوسط في الجهة:',
+            options: ['الجنوبية', 'الشمالية', 'الشرقية', 'الشمالية الغربية'],
+            correct: 0
+          },
+          {
+            question: 'تطلّ دول بلاد الشام وتركيا (قارة آسيا) على البحر الأبيض المتوسط من الجهة:',
+            options: ['الشرقية والشمالية الشرقية', 'الغربية', 'الجنوبية الغربية', 'الشمالية الغربية'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec1_03',
+        section: 'موقع المتوسط وحدوده',
+        variants: [
+          {
+            question: 'يُعدّ البحر الأبيض المتوسط بحراً شبه مغلق يتصل بالمحيط الأطلسي غرباً عبر ........، وبالبحر الأحمر جنوب شرقاً عبر ........:',
+            options: ['مضيق جبل طارق — قناة السويس', 'قناة السويس — مضيق البوسفور', 'مضيق هرمز — مضيق باب المندب', 'نهر النيل — البحر الأسود'],
+            correct: 0
+          },
+          {
+            question: 'ما المضيقان اللذان يصلان البحر الأبيض المتوسط بالبحر الأسود في الشمال الشرقي؟',
+            options: ['مضيق البوسفور ومضيق الدردنيل', 'مضيق جبل طارق ومضيق هرمز', 'مضيق باب المندب وقناة السويس', 'خليج العقبة وخليج السويس'],
+            correct: 0
+          },
+          {
+            question: 'لماذا يُصنّف البحر الأبيض المتوسط ضمن البحار شبه المغلقة؟',
+            options: ['لأن اليابسة تحيط به من معظم الجهات ويتصل بالمحيط عبر مضيق ضيق', 'لأنه لا يتصل بأي محيط أو بحر آخر إطلاقاً', 'لأنه بحيرة مياه عذبة وسط الصحراء', 'لأنه متجمد طوال فصول السنة'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم الثاني: الخريطة التفاعلية لحوض البحر المتوسط (3 بنود)
+      // =========================================================================
+      {
+        itemId: 'sec2_01',
+        section: 'الخريطة التفاعلية',
+        variants: [
+          {
+            question: 'بالاستعانة بالخريطة التفاعلية، يشير الرقم (1) إلى الممر المائي بين إسبانيا والمغرب، وهو:',
+            options: ['مضيق جبل طارق', 'مضيق البوسفور', 'قناة السويس', 'مضيق باب المندب'],
+            correct: 0
+          },
+          {
+            question: 'على الخريطة التفاعلية، يمثل الرقم (3) في شمال شرق مصر الممر المائي الصناعي الذي يربط المتوسط بالبحر الأحمر، وهو:',
+            options: ['قناة السويس', 'مضيق جبل طارق', 'مضيق البوسفور', 'نهر النيل'],
+            correct: 0
+          },
+          {
+            question: 'يشير الرقم (2) في شمال غرب تركيا على الخريطة إلى المضيق الذي يفصل بين أوروبا وآسيا، وهو:',
+            options: ['مضيق البوسفور', 'مضيق جبل طارق', 'قناة السويس', 'مضيق هرمز'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec2_02',
+        section: 'الخريطة التفاعلية',
+        variants: [
+          {
+            question: 'تشير الأرقام (4) و(5) و(6) على الخريطة التفاعلية بالترتيب إلى الجزر الآتية:',
+            options: ['صقلية، كريت، قبرص', 'قبرص، صقلية، كريت', 'كريت، قبرص، صقلية', 'مالطا، كورسيكا، رودس'],
+            correct: 0
+          },
+          {
+            question: 'على الخريطة التفاعلية، الرقم (4) جنوب إيطاليا يمثل أكبر جزيرة في البحر المتوسط، وهي:',
+            options: ['جزيرة صقلية', 'جزيرة قبرص', 'جزيرة كريت', 'جزيرة مالطا'],
+            correct: 0
+          },
+          {
+            question: 'الجزيرة المرقمة بالرقم (6) في شرق البحر المتوسط جنوب تركيا هي:',
+            options: ['جزيرة قبرص', 'جزيرة صقلية', 'جزيرة كريت', 'جزيرة كورسيكا'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec2_03',
+        section: 'الخريطة التفاعلية',
+        variants: [
+          {
+            question: 'يشير الرقم (7) على الساحل الشمالي لمصر إلى السهل الفيضي المثلث عند مصب النيل، ويُسمى:',
+            options: ['دلتا نهر النيل', 'واحة سيوة', 'خليج العقبة', 'جزيرة كريت'],
+            correct: 0
+          },
+          {
+            question: 'الدولة العربية المرقمة بالرقم (8) في أقصى شمال غرب أفريقيا وتطل على المتوسط والمحيط الأطلسي هي:',
+            options: ['المملكة المغربية', 'جمهورية مصر العربية', 'الجمهورية التونسية', 'دولة ليبيا'],
+            correct: 0
+          },
+          {
+            question: 'بالنظر إلى الخريطة التفاعلية، تقع جزيرة كريت المرقمة بالرقم (5) إلى الجنوب من دولة:',
+            options: ['اليونان', 'إسبانيا', 'المغرب', 'تونس'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم الثالث: المناخ والنبات الطبيعي (3 بنود)
+      // =========================================================================
+      {
+        itemId: 'sec3_01',
+        section: 'المناخ والنبات الطبيعي',
+        variants: [
+          {
+            question: 'بماذا يتميز مناخ البحر الأبيض المتوسط (المناخ المتوسطي) على مدار السنة؟',
+            options: ['حار جاف صيفاً، ومعتدل ماطر شتاءً', 'بارد مثلج صيفاً، وحار جاف شتاءً', 'ممطر بغزارة طوال أيام السنة دون انقطاع', 'جاف تماماً طوال الصيف والشتاء'],
+            correct: 0
+          },
+          {
+            question: 'في أي فصل من فصول السنة تتركز الأمطار في دول حوض البحر الأبيض المتوسط؟',
+            options: ['فصل الشتاء', 'فصل الصيف', 'لا تسقط أمطار أبداً', 'شهر تموز (يوليو) فقط'],
+            correct: 0
+          },
+          {
+            question: 'كيف يكون فصل الصيف في المدن الساحلية المطلة على البحر الأبيض المتوسط؟',
+            options: ['حاراً مشمساً وجافاً', 'بارداً ومثلجاً', 'عاصفاً وماطراً بغزارة', 'متجمداً'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec3_02',
+        section: 'المناخ والنبات الطبيعي',
+        variants: [
+          {
+            question: 'تتميز نباتات وأشجار غابات البحر الأبيض المتوسط بأنها دائمة الخضرة وتتحمل جفاف الصيف بفضل:',
+            options: ['أوراقها الصغيرة السميكة وجذورها العميقة', 'نموها تحت الجليد الدائم', 'عدم حاجتها لأشعة الشمس إطلاقاً', 'وجودها في قاع البحر'],
+            correct: 0
+          },
+          {
+            question: 'أي من الأشجار الآتية تشتهر بها غابات وبساتين حوض البحر الأبيض المتوسط؟',
+            options: ['الزيتون والحمضيات والسنديان والصنوبر', 'مطاط الغابات الاستوائية', 'نباتات التندرا القطبية', 'أشجار المانغروف القطبية'],
+            correct: 0
+          },
+          {
+            question: 'لماذا تُعدّ شجرة الزيتون رمزاً زراعياً لحوض البحر الأبيض المتوسط؟',
+            options: ['لتكيّفها الممتاز مع صيفه الحار الجاف وشتائه المعتدل الماطر', 'لأنها تحتاج إلى ثلوج طوال العام', 'لأنها تنمو في الصحراء القاحلة دون مطر', 'لأنها لا تنمو إلا في القطب الشمالي'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec3_03',
+        section: 'المناخ والنبات الطبيعي',
+        variants: [
+          {
+            question: 'لماذا تندفع التيارات البحرية السطحية من المحيط الأطلسي نحو البحر المتوسط عبر مضيق جبل طارق؟',
+            options: ['لتعويض نقص المياه الناتج عن شدة التبخر وارتفاع ملوحة البحر المتوسط', 'لأن مياه البحر المتوسط متجمدة في الصيف', 'لأن المحيط الأطلسي أصغر مساحة من البحر المتوسط', 'لعدم وجود أمطار في المحيط الأطلسي'],
+            correct: 0
+          },
+          {
+            question: 'يساهم البحر الأبيض المتوسط في تلطيف مناخ المناطق الساحلية القريبة منه، فيجعلها:',
+            options: ['أقل حرارة صيفاً وأكثر دفئاً شتاءً مقارنة بالمناطق الداخلية البعيدة عن البحر', 'أشد برودة وتجمداً في الصيف', 'أكثر جفافاً من الصحراء الكبرى', 'خالية من الرياح النسيمية'],
+            correct: 0
+          },
+          {
+            question: 'ما أثر نسيم البحر على المدن المطلة على ساحل البحر الأبيض المتوسط خلال النهار في الصيف؟',
+            options: ['يلطف درجات الحرارة ويجعل الهواء منعشاً', 'يؤدي إلى تجمد مياه الأنهار', 'يمنع سطوع الشمس طوال الصيف', 'يرفع الحرارة إلى 60 درجة مئوية'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم الرابع (جديد): مقارنة دول الشمال ودول الجنوب في البحر المتوسط (6 بنود)
+      // (اقتصادية + علمية وتعليمية + بنية تحتية)
+      // =========================================================================
+      {
+        itemId: 'sec4_econ_01',
+        section: 'مقارنة الشمال والجنوب (اقتصادياً)',
+        variants: [
+          {
+            question: 'عند مقارنة دول شمال المتوسط (الأوروبية) بدول جنوب المتوسط (أفريقيا) من الناحية الاقتصادية، تتميز دول الشمال بـ:',
+            options: ['ارتفاع معدل دخل الفرد وتطور الصناعات الحديثة والخدمات السياحية', 'اعتمادها الكلي على الرعي البدائي فقط', 'انخفاض مستوى المعيشة مقارنة بجميع دول العالم', 'عدم امتلاكها أي مصانع أو شركات تجارية'],
+            correct: 0
+          },
+          {
+            question: 'من الناحية الاقتصادية، على ماذا تعتمد اقتصادات معظم دول جنوب البحر الأبيض المتوسط بشكل أكبر مقارنة بدول الشمال؟',
+            options: ['على الزراعة وتصدير المواد الأولية والنفط والغاز والفوسفات', 'على صناعة الطائرات والفضاء فقط', 'على التعدين في القطب الشمالي', 'على صيد الحيتان في المحيط المتجمد'],
+            correct: 0
+          },
+          {
+            question: 'تظهر الفجوة الاقتصادية بين ضفتي البحر الأبيض المتوسط في أن دول الضفة الشمالية تمتاز بـ:',
+            options: ['ناتج محلي مرتفع وصناعات متطورة ومستوى معيشة أعلى للفرد', 'قلة الموارد المالية وانعدام السياحة', 'الاعتماد الوحيد على استيراد المواد الخام دون تصنيع', 'إغلاق أسواقها أمام التجارة الدولية'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec4_econ_02',
+        section: 'مقارنة الشمال والجنوب (اقتصادياً)',
+        variants: [
+          {
+            question: 'كيف تتكامل المصالح الاقتصادية بين دول شمال المتوسط ودول جنوبه؟',
+            options: ['تُصدّر دول الجنوب الطاقة والمواد الخام والمنتجات الزراعية، وتُصدّر دول الشمال الآلات والتكنولوجيا', 'تقطع الدولتان جميع العلاقات التجارية والبحرية', 'تستورد دول الشمال الثلوج من دول الجنوب', 'تتوقف السفن عن العبور في البحر المتوسط'],
+            correct: 0
+          },
+          {
+            question: 'أي من الدول الآتية تمثل الضفة الشمالية المتقدمة اقتصادياً وصناعياً في حوض المتوسط؟',
+            options: ['فرنسا وإيطاليا وإسبانيا', 'مصر وليبيا وتونس', 'الجزائر والمغرب', 'السودان وموريتانيا'],
+            correct: 0
+          },
+          {
+            question: 'تُعدّ دول شمال أفريقيا (المغرب، الجزائر، تونس، ليبيا، مصر) دول الضفة الجنوبية للمتوسط، وتمتاز اقتصادياً بوفرة:',
+            options: ['الثروات الطبيعية ومصادر الطاقة واليد العاملة الشابة', 'الغابات الثلجية الكثيفة', 'المصانع النووية العملاقة في كل مدينة', 'الأنهار المتجمدة صيفاً'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec4_sci_01',
+        section: 'مقارنة الشمال والجنوب (علمياً)',
+        variants: [
+          {
+            question: 'من الناحية العلمية والتعليمية، بماذا تتفوق دول شمال البحر الأبيض المتوسط على دول الجنوب؟',
+            options: ['كثرة مراكز البحث العلمي والجامعات المتقدمة والإنفاق الكبير على التكنولوجيا والابتكار', 'عدم وجود مدارس أو جامعات فيها', 'اعتمادها على التعليم التقليدي دون حواسيب', 'انخفاض نسبة المتعلمين فيها عن 10%'],
+            correct: 0
+          },
+          {
+            question: 'ما السمة البارزة في دول جنوب البحر الأبيض المتوسط من الناحية السكانية والتعليمية؟',
+            options: ['ارتفاع نسبة فئة الأطفال والشباب مع الحاجة المستمرة لتطوير التعليم والبحث العلمي', 'انعدام فئة الشباب وتناقص عدد الطلاب', 'إغلاق جميع الجامعات والمعاهد العلمية', 'عدم وجود أي اهتمام بالتعليم'],
+            correct: 0
+          },
+          {
+            question: 'تستقطب جامعات ومراكز الأبحاث في دول شمال المتوسط أعداداً كبيرة من الباحثين والطلاب بسبب:',
+            options: ['تطور مختبراتها العلمية وتقدمها التكنولوجي وتوفر المنح الدراسية', 'قربها من القطب الجنوبي', 'عدم وجود جامعات في قارة آسيا وأفريقيا', 'مجانية السفر الجوي للجميع'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec4_sci_02',
+        section: 'مقارنة الشمال والجنوب (علمياً)',
+        variants: [
+          {
+            question: 'كيف يمكن لدول جنوب البحر الأبيض المتوسط تقليص الفجوة العلمية والتكنولوجية مع دول الشمال؟',
+            options: ['بزيادة الاستثمار في التعليم والبحث العلمي والتبادل الأكاديمي والتدريب التقني', 'بإغلاق المدارس والجامعات', 'بمنع استخدام الإنترنت والتكنولوجيا الحديثة', 'بالاعتماد على الزراعة البدائية فقط'],
+            correct: 0
+          },
+          {
+            question: 'يظهر التفاوت العلمي بين ضفتي المتوسط في براءات الاختراع والصناعات الإلكترونية الدقيقة التي تتركز بشكل أكبر في:',
+            options: ['دول الضفة الشمالية (أوروبا)', 'الصحراء الكبرى', 'الجزر غير المأهولة', 'أعماق المحيط الأطلسي'],
+            correct: 0
+          },
+          {
+            question: 'تمتلك دول جنوب المتوسط طاقة بشرية كبيرة من الشباب المتعلم، وهو ما يمثل فرصة مستقبلية للتطور إذا توفرت:',
+            options: ['برامج البحث العلمي والتطوير التكنولوجي وفرص العمل الحديثة', 'هجرة جميع العلماء والشباب إلى الخارج', 'العودة إلى الأدوات اليدوية القديمة', 'إلغاء المواد العلمية من المدارس'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec4_infra_01',
+        section: 'مقارنة الشمال والجنوب (البنية التحتية)',
+        variants: [
+          {
+            question: 'عند المقارنة من حيث البنية التحتية، تتميز دول شمال البحر الأبيض المتوسط بوجود:',
+            options: ['شبكات قطارات سريعة وطرق حديثة وموانئ ومطارات متطورة وشبكات اتصالات متقدمة', 'طرق ترابية غير معبدة في جميع المدن', 'انقطاع مستمر للكهرباء والمياه طوال العام', 'عدم وجود جسور أو أنفاق حديثة'],
+            correct: 0
+          },
+          {
+            question: 'كيف يبدو واقع البنية التحتية (النقل والطاقة والخدمات) في دول جنوب البحر الأبيض المتوسط؟',
+            options: ['متفاوت بين المدن الكبرى والمناطق الريفية، وتشهد مشاريع تطوير متواصلة للموانئ والطرق', 'متطورة أكثر من جميع دول العالم الصناعي', 'خالية تماماً من أي موانئ أو مطارات', 'معتمدة على السفن الشراعية فقط'],
+            correct: 0
+          },
+          {
+            question: 'تشمل البنية التحتية المتطورة التي تميز دول شمال المتوسط كلاً من:',
+            options: ['السكك الحديدية السريعة، محطات الطاقة النظيفة، وشبكات المياه والصرف الصحي الحديثة', 'البيوت الطينية والطرق الرملية فقط', 'الآبار اليدوية والقوافل الصحراوية', 'القوارب الخشبية الصغيرة فقط'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec4_infra_02',
+        section: 'مقارنة الشمال والجنوب (البنية التحتية)',
+        variants: [
+          {
+            question: 'ما أثر تطور البنية التحتية للموانئ وشبكات النقل في دول شمال المتوسط على اقتصادها؟',
+            options: ['تسهيل حركة التجارة والسياحة وجذب الاستثمارات الصناعية', 'إبطاء حركة البضائع والمسافرين', 'زيادة عزلة المدن الساحلية', 'منع السفن السياحية من الرسو'],
+            correct: 0
+          },
+          {
+            question: 'تسعى دول جنوب المتوسط في السنوات الأخيرة إلى تحديث بنيتها التحتية عبر إنشاء:',
+            options: ['موانئ بحرية حديثة وطرق سريعة ومحطات تحلية مياه وطاقة شمسية', 'طرق غير معبدة للمركبات', 'حواجز تمنع التجارة مع الخارج', 'مبانٍ بدون كهرباء أو اتصالات'],
+            correct: 0
+          },
+          {
+            question: 'أيٌّ مما يلي يُعدّ مثالاً على الفارق في البنية التحتية بين ضفتي المتوسط؟',
+            options: ['كثافة شبكات المترو والقطارات فائقة السرعة في المدن الأوروبية مقارنة بمحدوديتها في الجنوب', 'وجود البحار في الشمال وعدم وجودها في الجنوب', 'عدم وجود سيارات في قارة أفريقيا', 'وجود المطارات في الجنوب فقط'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم الخامس (جديد): ألغاز التضاريس "مَن أنا؟" (7 بنود للمفاهيم السبعة)
+      // (جبل، سهل، ساحل، وادي، نهر، هضبة، تلة)
+      // =========================================================================
+      {
+        itemId: 'sec5_riddle_mountain',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا أرض مرتفعة جداً عن سطح الأرض المحيط بي، لي قمة بارزة وسفوح شديدة الانحدار، مثل قمم الأطلس والألب.. فمَن أنا؟',
+            options: ['الجبل', 'السهل', 'الوادي', 'الساحل'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أشمخ عالياً فوق سطح الأرض، وتكسو الثلوج قمتي في الشتاء، وتنحدر جوانبي بشدة نحو الأسفل.. فمَن أنا؟',
+            options: ['الجبل', 'الهضبة', 'التلة', 'النهر'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أُعدّ أعلى أشكال التضاريس ارتفاعاً، وأمتلك قمة واضحة وسفوحاً منحدرة، وأمتد في سلاسل كبرى حول المتوسط.. فمَن أنا؟',
+            options: ['الجبل', 'السهل', 'الوادي', 'الساحل'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_hill',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا أرض مرتفعة قليلاً عما حولي، ولكنني أقل ارتفاعاً وأقل انحداراً من الجبل، ويسهل صعودي.. فمَن أنا؟',
+            options: ['التلة', 'الجبل', 'الوادي', 'النهر'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أُشبه الجبل في الارتفاع عن الأرض المنبسطة، لكنني أصغر حجماً وأقل علواً وانحداراً منه.. فمَن أنا؟',
+            options: ['التلة', 'السهل', 'الهضبة', 'الساحل'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ ارتفاعي متوسط وقمتي مستديرة أو قليلة الانحدار، وأقع بين السهل والجبل في الارتفاع.. فمَن أنا؟',
+            options: ['التلة', 'الوادي', 'النهر', 'السهل'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_plateau',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا أرض مرتفعة عما يجاورها، ولكن سطحي العلوي مستوٍ أو شبه مستوٍ وأمتد على مساحة واسعة.. فمَن أنا؟',
+            options: ['الهضبة', 'الجبل', 'الوادي', 'النهر'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أجمع بين الارتفاع عن سطح البحر واستواء السطح من الأعلى، وتنتشر فوقي المراعي والمدن أحياناً.. فمَن أنا؟',
+            options: ['الهضبة', 'التلة', 'الساحل', 'الوادي'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ لست منخفضاً كالوادي ولا حاد القمة كالجبل، بل أنا أرض مرتفعة ذات سطح منبسط وممتد.. فمَن أنا؟',
+            options: ['الهضبة', 'الجبل', 'النهر', 'السهل'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_plain',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا أرض واسعة منبسطة وقليلة الارتفاع، تربتي خصبة ويسهل فيها بناء المدن وشق الطرق والزراعة.. فمَن أنا؟',
+            options: ['السهل', 'الجبل', 'الهضبة', 'التلة'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أمتد بانبساط واستواء دون انحدارات صعبة، ويتركز فوقي معظم السكان والمزارع والمواصلات.. فمَن أنا؟',
+            options: ['السهل', 'الجبل', 'التلة', 'الوادي'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أرض مستوية منخفضة الارتفاع، أقع أحياناً بمحاذاة البحار أو حول الأنهار وأشتهر بخصوبة الزراعة.. فمَن أنا؟',
+            options: ['السهل', 'الهضبة', 'الجبل', 'التلة'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_valley',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا منخفض طولي من الأرض يمتد بين جبلين أو تلتين، وتتجّمع فيّ مياه الأمطار وتجري فيّ الأنهار.. فمَن أنا؟',
+            options: ['الوادي', 'الجبل', 'الهضبة', 'التلة'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أقع في الأسفل محاطاً بالمرتفعات من الجانبين، وأُعدّ ممراً طبيعياً لتصريف المياه بين الجبال والتلال.. فمَن أنا؟',
+            options: ['الوادي', 'التلة', 'الهضبة', 'الساحل'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أرض منخفضة مستطيلة محصورة بين مرتفعين، غالباً ما تكون خصبة وتجري في وسطها المياه.. فمَن أنا؟',
+            options: ['الوادي', 'الجبل', 'الهضبة', 'التلة'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_river',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا مجرى مائي عذب طبيعي، أنبع من الجبال والمرتفعات وأجري في مجرى محدد حتى أصب في البحر أو البحيرة، مثل النيل.. فمَن أنا؟',
+            options: ['النهر', 'الساحل', 'الهضبة', 'التلة'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أحمل المياه العذبة والطمي الخصيب من المنبع المرتفع نحو المصب، وأروي الحقول والمدن على ضفافي.. فمَن أنا؟',
+            options: ['النهر', 'الجبل', 'الوادي', 'السهل'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ شريان المياه العذبة الجارية على سطح الأرض، أبدأ من المناطق المرتفعة وأنتهي في البحر أو المحيط.. فمَن أنا؟',
+            options: ['النهر', 'الساحل', 'التلة', 'الهضبة'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec5_riddle_coast',
+        section: 'مَن أنا؟ (التضاريس)',
+        isRiddle: true,
+        variants: [
+          {
+            question: 'مَن أنا؟ أنا الشريط الأرضي الذي تلتقي عنده اليابسة بمياه البحر أو المحيط، وتُقام عليّ الموانئ والشواطئ السياحية.. فمَن أنا؟',
+            options: ['الساحل', 'الوادي', 'الهضبة', 'الجبل'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ أمثّل خط التماس والحد الفاصل بين مياه البحر واليابسة، وتضربني الأمواج باستمرار.. فمَن أنا؟',
+            options: ['الساحل', 'النهر', 'التلة', 'الوادي'],
+            correct: 0
+          },
+          {
+            question: 'مَن أنا؟ المنطقة الأرضية المحاذية لشاطئ البحر مباشرة، حيث يلتقي البر بالماء وتنشط حركة الصيد والملاحة.. فمَن أنا؟',
+            options: ['الساحل', 'الجبل', 'الهضبة', 'التلة'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم السادس (جديد): أهمية الأمواج في تشكيل اليابسة والموانئ وكواسر الأمواج (4 بنود)
+      // =========================================================================
+      {
+        itemId: 'sec6_waves_01',
+        section: 'الأمواج والموانئ وكواسر الأمواج',
+        variants: [
+          {
+            question: 'كيف تساهم الأمواج البحرية المستمرة في تشكيل اليابسة على طول سواحل البحر الأبيض المتوسط؟',
+            options: ['تقوم بنحت الصخور الساحلية وتفتيتها (التعرية البحرية) ونقل الرمال لتكوين الشواطئ والخلجان', 'تقوم بتجميد مياه الأنهار في الجبال', 'تمنع تكون الشواطئ الرملية في جميع البحار', 'ترفع الجبال إلى ارتفاع 10 آلاف متر'],
+            correct: 0
+          },
+          {
+            question: 'عندما تصطدم الأمواج القوية بالصخور الساحلية لسنوات طويلة، فإنها تؤدي إلى:',
+            options: ['نحت الصخور وتكوين الكهوف البحرية والأجراف الصخرية والخلجان', 'تحويل الصخور إلى ثلوج', 'إيقاف الرياح في الغلاف الجوي', 'تجفيف مياه البحر الأبيض المتوسط'],
+            correct: 0
+          },
+          {
+            question: 'تؤدي الأمواج الهادئة دوراً بناءً على السواحل المنخفضة من خلال:',
+            options: ['ترسيب الرمال والحصى وتكوين الشواطئ الرملية الجميلة', 'حفر الآبار الجوفية في الصحراء', 'تكوين البراكين في قاع البحر', 'إذابة الجبال الجليدية في القطب'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec6_ports_02',
+        section: 'الأمواج والموانئ وكواسر الأمواج',
+        variants: [
+          {
+            question: 'ما الأهمية الاقتصادية الكبرى للموانئ البحرية المنتشرة على سواحل حوض البحر الأبيض المتوسط؟',
+            options: ['تُعدّ بوابات رئيسية للتجارة العالمية ونقل البضائع والمسافرين بين القارات الثلاث', 'تُستخدم لزراعة القمح والزيتون فقط', 'تُبنى في قمم الجبال العالية', 'تمنع السفن من الإبحار في البحر'],
+            correct: 0
+          },
+          {
+            question: 'ما الشرط الجغرافي المهم لاختيار موقع مناسب لإنشاء ميناء بحري آمن على الساحل؟',
+            options: ['وجود مياه عميقة نسبياً ومحميّة من الأمواج العالية والعواصف البحرية', 'وجود شلالات صخرية خطرة تمنع اقتراب السفن', 'أن يكون المكان في وسط الصحراء بعيداً عن البحر', 'أن يكون الساحل متجمداً طوال العام'],
+            correct: 0
+          },
+          {
+            question: 'تنشط حركة الموانئ في حوض البحر الأبيض المتوسط بفضل:',
+            options: ['موقعه المتوسط بين أوروبا وآسيا وأفريقيا ووجود ممرات مائية كقناة السويس ومضيق جبل طارق', 'خلوّه من السكان والمدن الساحلية', 'عدم وجود سفن تجارية فيه', 'برودة مياهه طوال السنة'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec6_breakwaters_03',
+        section: 'الأمواج والموانئ وكواسر الأمواج',
+        variants: [
+          {
+            question: 'ما الوظيفة الأساسية لـ "كواسر الأمواج" (الحواجز الصخرية والخرسانية) التي تُبنى أمام الموانئ والشواطئ؟',
+            options: ['تكسير قوة الأمواج العالية وتهدئة المياه داخل الميناء لحماية السفن والمراسي والشواطئ من التآكل', 'زيادة ارتفاع الأمواج داخل الميناء', 'منع السفن من دخول الميناء نهائياً', 'تحويل مياه البحر المالحة إلى عذبة'],
+            correct: 0
+          },
+          {
+            question: 'لماذا يقوم المهندسون ببناء كواسر الأمواج في عرض البحر بالقرب من الشواطئ السياحية والموانئ؟',
+            options: ['لتقليل طاقة الأمواج ومنع انجراف رمال الشاطئ وحماية القوارب الراسية', 'لجذب العواصف البحرية نحو الشاطئ', 'لإغلاق البحر أمام الأسماك', 'لرفع درجة حرارة المياه'],
+            correct: 0
+          },
+          {
+            question: 'ماذا يحدث للميناء أو الشاطئ الرملي إذا لم تتوفر كواسر للأمواج أثناء العواصف البحرية؟',
+            options: ['تتضرر السفن الراسية وتتعرض المنشآت الساحلية والرمال للتآكل والانجراف الشديد', 'تصبح المياه ساكنة تماماً كالمرآة', 'تزداد مساحة الشاطئ الرملي فوراً', 'تتوقف الرياح عن الهبوب'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec6_breakwaters_04',
+        section: 'الأمواج والموانئ وكواسر الأمواج',
+        variants: [
+          {
+            question: 'تُبنى كواسر الأمواج عادةً من مواد ثقيلة وقوية تتحمل اصطدام المياه المستمر، مثل:',
+            options: ['الكتل الصخرية الضخمة والمكعبات الخرسانية المسلحة', 'الأخشاب الخفيفة والبلاستيك', 'الرمال الناعمة والطين', 'الألواح الزجاجية الرقيقة'],
+            correct: 0
+          },
+          {
+            question: 'تُعدّ الخلجان الطبيعية وكواسر الأمواج الصناعية عاملين أساسيين لنجاح عمل:',
+            options: ['الموانئ البحرية ومراسي السفن', 'محطات القطارات الجبلية', 'المزارع الصحراوية', 'المطارات الداخلية'],
+            correct: 0
+          },
+          {
+            question: 'العلاقة بين الأمواج وكواسر الأمواج هي علاقة حماية، حيث تعمل كواسر الأمواج على:',
+            options: ['امتصاص وتشتيت قوة الأمواج قبل وصولها إلى رصيف الميناء أو الشاطئ', 'توليد أمواج تسونامي عملاقة', 'زيادة ملوحة مياه البحر', 'إيقاف حركة المد والجزر'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم السابع: السكان والأنشطة الاقتصادية والسياحة في حوض المتوسط (2 بند)
+      // =========================================================================
+      {
+        itemId: 'sec7_01',
+        section: 'السكان والأنشطة الاقتصادية',
+        variants: [
+          {
+            question: 'لماذا يتركز عدد كبير من السكان والمدن الكبرى على السواحل والسهول الساحلية لحوض البحر الأبيض المتوسط؟',
+            options: ['لاعتدال المناخ وخصوبة التربة الزراعية وسهولة التجارة والمواصلات البحرية', 'لشدة برودة الجو وكثرة الثلوج صيفاً', 'لوعورة الجبال وصعوبة التنقل', 'لعدم وجود موارد مائية أو غذائية'],
+            correct: 0
+          },
+          {
+            question: 'تُعدّ منطقة حوض البحر الأبيض المتوسط من أكثر مناطق العالم جذباً للسياح سنوياً بفضل:',
+            options: ['شواطئه الدافئة ومناخه المعتدل وآثاره التاريخية والحضارية العريقة', 'عواصفه الثلجية الصيفية', 'خلوّه من الفنادق والمطارات', 'برودته القاسية طوال السنة'],
+            correct: 0
+          },
+          {
+            question: 'من أبرز الأنشطة الاقتصادية التقليدية والحديثة لسكان سواحل البحر الأبيض المتوسط:',
+            options: ['السياحة، التجارة البحرية، الصيد البحري، وزراعة الزيتون والحمضيات', 'رعي حيوان الرنة في الثلوج', 'استخراج الأخشاب القطبية', 'التعدين تحت الجليد الدائم'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec7_02',
+        section: 'السكان والأنشطة الاقتصادية',
+        variants: [
+          {
+            question: 'تقوم الحضارات القديمة العريقة حول حوض البحر الأبيض المتوسط (كالحضارة المصرية والفينيقية واليونانية والرومانية) بدور مهم في تنشيط:',
+            options: ['السياحة الثقافية والتاريخية', 'السياحة القطبية', 'رعي الإبل في الصحراء المتجمدة', 'صناعة كاسحات الجليد'],
+            correct: 0
+          },
+          {
+            question: 'تزدهر زراعة الحمضيات (البرتقال والليمون) والكروم (العنب) والزيتون في حوض المتوسط لأنها تتوافق مع:',
+            options: ['المناخ المتوسطي المعتدل وتربة السهول الساحلية', 'المناخ القطبي المتجمد', 'المناخ الصحراوي الجاف تماماً', 'الغابات الاستوائية المطيرة'],
+            correct: 0
+          },
+          {
+            question: 'يساهم الصيد البحري وتربية الأسماك في البحر الأبيض المتوسط في:',
+            options: ['توفير الغذاء البحري وفرص العمل لسكان المدن الساحلية', 'تجفيف مياه البحر', 'إغلاق الموانئ التجارية', 'تلويث المياه الجوفية'],
+            correct: 0
+          }
+        ]
+      },
+
+      // =========================================================================
+      // القسم الثامن: حماية البيئة البحرية في البحر الأبيض المتوسط (2 بند)
+      // =========================================================================
+      {
+        itemId: 'sec8_01',
+        section: 'حماية البيئة البحرية',
+        variants: [
+          {
+            question: 'لماذا يتأثر البحر الأبيض المتوسط بالتلوث بشكل أسرع من المحيطات المفتوحة؟',
+            options: ['لأنه بحر شبه مغلق بطيء التجدد المائي وتحيط به مدن وموانئ وصناعات كثيرة', 'لأنه أصغر من بركة ماء صغيرة', 'لأنه متجمد طوال السنة', 'لعدم مرور أي سفن فيه'],
+            correct: 0
+          },
+          {
+            question: 'من أبرز مصادر التلوث التي تهدد الكائنات البحرية والشواطئ في البحر الأبيض المتوسط:',
+            options: ['النفايات البلاستيكية، تسرب النفط من السفن، ومياه الصرف غير المعالجة', 'سقوط الأمطار الشتوية النظيفة', 'حركة النسيم البحري المعتدل', 'نمو أشجار الزيتون على التلال'],
+            correct: 0
+          },
+          {
+            question: 'ما أثر رمي النفايات البلاستيكية في مياه البحر الأبيض المتوسط؟',
+            options: ['يؤدي إلى نفوق الأسماك والسلاحف البحرية وتلويث الشواطئ السياحية', 'يساعد على تكاثر الأسماك ونموها', 'ينظف قاع البحر تلقائياً', 'يجعل مياه البحر صالحة للشرب'],
+            correct: 0
+          }
+        ]
+      },
+      {
+        itemId: 'sec8_02',
+        section: 'حماية البيئة البحرية',
+        variants: [
+          {
+            question: 'أي من الإجراءات الآتية يساهم في حماية البيئة البحرية للبحر الأبيض المتوسط؟',
+            options: ['معالجة مياه الصرف قبل تصريفها، ومنع إلقاء البلاستيك، وإنشاء محميات بحرية', 'زيادة رمي النفايات الصناعية في البحر', 'الصيد الجائر للأسماك الصغيرة طوال العام', 'غسل ناقلات النفط في المياه الساحلية'],
+            correct: 0
+          },
+          {
+            question: 'لماذا تتعاون دول شمال وجنوب البحر الأبيض المتوسط في اتفاقيات بيئية مشتركة؟',
+            options: ['لأن مياه البحر ملك مشترك وأي تلوث في جهة ينتقل عبر التيارات البحرية إلى باقي السواحل', 'لأن كل دولة تملك بحراً منفصلاً لا يتصل بالآخر', 'لمنع السياح من زيارة الشواطئ', 'لإغلاق قناة السويس ومضيق جبل طارق'],
+            correct: 0
+          },
+          {
+            question: 'كيف يمكن لطالب الصف الخامس المساهمة في الحفاظ على نظافة شواطئ البحر المتوسط؟',
+            options: ['بعدم ترك المخلفات البلاستيكية على الشاطئ والمشاركة في حملات التوعية والنظافة', 'برمي العلب والأكياس في مياه البحر', 'بتخريب اللوحات الإرشادية على الشاطئ', 'بإشعال النيران فوق الرمال وترك الرماد'],
+            correct: 0
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. إدارة الحالة والإعدادات والربط السحابي (Google Sheets)
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      CONFIG: 'geo5_med_config_v9',
+      LOGS: 'geo5_med_logs_v9',
+      PENDING_SYNC: 'geo5_med_pending_sync_v9'
+    };
+
+    const DEFAULT_CONFIG = {
+      examTitle: 'اختبار الجغرافيا – حوض البحر الأبيض المتوسط',
+      instructions: 'اقرأ كل سؤال بعناية، واستعن بالخريطة التفاعلية للتعرف على الدول والمضائق والجزر، وأجب عن أسئلة مقارنة الشمال والجنوب، وألغاز التضاريس (مَن أنا؟)، ودور الأمواج وكواسر الأمواج.',
+      durationMinutes: 25,
+      scheduleEnabled: false,
+      windowStart: '',
+      windowEnd: '',
+      whatsappPhone: '',
+      cloudSyncUrl: '',
+      passwordHash: INITIAL_TEACHER_HASH
+    };
+
+    const state = {
+      config: loadConfig(),
+      logs: loadLogs(),
+      cloudLogs: [],
+      teacherUnlocked: false,
+      studentName: '',
+      studentClass: '',
+      sessionCode: '',
+      questions: [],
+      answers: {},
+      started: false,
+      finished: false,
+      startTime: 0,
+      secondsLeft: 0,
+      timerId: null,
+      gateIntervalId: null,
+      violations: 0,
+      violationLogs: [],
+      lastViolationTs: 0,
+      winW: window.innerWidth,
+      winH: window.innerHeight,
+      lastReport: null
+    };
+
+    function loadConfig() {
+      let cfg = { ...DEFAULT_CONFIG };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (saved) {
+          cfg = { ...cfg, ...JSON.parse(saved) };
+        }
+      } catch (e) {}
+
+      if (EMBEDDED_TEACHER_CONFIG && typeof EMBEDDED_TEACHER_CONFIG === 'object') {
+        cfg = { ...cfg, ...EMBEDDED_TEACHER_CONFIG };
+      }
+      if (!cfg.passwordHash || cfg.passwordHash.length !== 64) {
+        cfg.passwordHash = INITIAL_TEACHER_HASH;
+      }
+      return cfg;
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
+      } catch (e) {}
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LOGS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLogs() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+      } catch (e) {}
+    }
+
+    function getCombinedLogs() {
+      const map = new Map();
+      [...state.cloudLogs, ...state.logs].forEach((item) => {
+        const key = item.verifyCode || `${item.studentName}_${item.studentClass}_${item.sessionCode}`;
+        if (!map.has(key)) {
+          map.set(key, item);
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function normalizeStudentName(name) {
+      return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function hasAlreadySubmitted(name, studentClass) {
+      const targetName = normalizeStudentName(name);
+      return state.logs.some(
+        (entry) =>
+          normalizeStudentName(entry.studentName) === targetName &&
+          entry.studentClass === studentClass
+      );
+    }
+
+    /**
+     * =========================================================================
+     * 4. المزامنة السحابية مع Google Sheets (إرسال تلقائي + طابور إعادة المحاولة + جلب)
+     * =========================================================================
+     */
+    function enqueuePendingSync(report) {
+      try {
+        const queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_SYNC) || '[]');
+        if (!queue.some((r) => r.verifyCode === report.verifyCode)) {
+          queue.push(report);
+          localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(queue));
+        }
+      } catch (e) {}
+    }
+
+    function removeFromPendingSync(verifyCode) {
+      try {
+        const queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_SYNC) || '[]');
+        const filtered = queue.filter((r) => r.verifyCode !== verifyCode);
+        localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(filtered));
+      } catch (e) {}
+    }
+
+    async function pushReportToCloud(report, updateStudentBanner = false) {
+      const url = (state.config.cloudSyncUrl || '').trim();
+      const box = document.getElementById('studentCloudStatusBox');
+      const txt = document.getElementById('studentCloudStatusText');
+      const retryBtn = document.getElementById('retryCloudSyncBtn');
+
+      if (!url) {
+        if (updateStudentBanner && box && txt) {
+          box.className = 'cloud-sync-box cloud-sync-local';
+          txt.textContent = '💾 تم تسجيل نتيجتك بنجاح. اضغط على زر واتساب أدناه لإرسال الملخص للمعلم.';
+          retryBtn?.classList.add('hidden');
+        }
+        return false;
+      }
+
+      if (updateStudentBanner && box && txt) {
+        box.className = 'cloud-sync-box cloud-sync-pending';
+        txt.textContent = '☁️ جاري إرسال النتيجة تلقائياً إلى سجل المعلم السحابي...';
+        retryBtn?.classList.add('hidden');
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(report)
+        });
+
+        removeFromPendingSync(report.verifyCode);
+        if (updateStudentBanner && box && txt) {
+          box.className = 'cloud-sync-box cloud-sync-ok';
+          txt.textContent = '✅ تم إرسال نتيجتك وتوثيقها تلقائياً في سجل المعلم السحابي!';
+          retryBtn?.classList.add('hidden');
+        }
+        return true;
+      } catch (err) {
+        enqueuePendingSync(report);
+        if (updateStudentBanner && box && txt) {
+          box.className = 'cloud-sync-box cloud-sync-pending';
+          txt.textContent = '⚠️ تعذّر الاتصال بالسحابة حالياً (تم حفظ النتيجة وسيُعاد إرسالها تلقائياً عند توفر الإنترنت).';
+          retryBtn?.classList.remove('hidden');
+        }
+        return false;
+      }
+    }
+
+    async function flushPendingCloudQueue() {
+      const url = (state.config.cloudSyncUrl || '').trim();
+      if (!url) return;
+      try {
+        const queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_SYNC) || '[]');
+        for (const item of queue) {
+          await pushReportToCloud(item, false);
+        }
+      } catch (e) {}
+    }
+
+    async function fetchCloudLogsForTeacher(silent = false) {
+      const url = (state.config.cloudSyncUrl || '').trim();
+      const statusEl = document.getElementById('logsSourceStatusText');
+      if (!url) {
+        if (!silent) showToast('يرجى إدخال رابط Google Sheets في تبويب الربط السحابي أولاً.');
+        if (statusEl) statusEl.textContent = 'الوضع المحلي (لم يتم ربط Google Sheets بعد).';
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = '🔄 جاري جلب أحدث النتائج من Google Sheets...';
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          state.cloudLogs = data.records;
+          renderTeacherLogs();
+          if (statusEl) {
+            statusEl.textContent = `☁️ متصل بـ Google Sheets — تم جلب ${data.records.length} سجل من السحابة (${new Date().toLocaleTimeString('ar-EG')}).`;
+          }
+          if (!silent) showToast(`تم تحديث السجل بنجاح (${data.records.length} طالب من السحابة)!`);
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = '⚠️ تعذّر جلب السجلات من الرابط السحابي. تأكد من صلاحية الوصول (Anyone).';
+        if (!silent) showToast('تعذّر الاتصال برابط Google Sheets. تأكد من الرابط وصلاحيات النشر.');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. خوارزمية الخلط العشوائي العميق مع كل دخول (Fisher-Yates Shuffle)
+     * =========================================================================
+     */
+    function secureRandomInt(maxExclusive) {
+      if (maxExclusive <= 1) return 0;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function fisherYatesShuffle(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildUniqueRandomizedExam() {
+      const pickedQuestions = QUESTION_ITEMS_POOL.map((item) => {
+        const vIdx = secureRandomInt(item.variants.length);
+        const variant = item.variants[vIdx];
+
+        const taggedOptions = variant.options.map((optText, oIdx) => ({
+          text: optText,
+          isCorrect: oIdx === variant.correct
+        }));
+        const shuffledOptions = fisherYatesShuffle(taggedOptions);
+
+        return {
+          id: `${item.itemId}_v${vIdx + 1}`,
+          section: item.section,
+          isRiddle: Boolean(item.isRiddle),
+          question: variant.question,
+          options: shuffledOptions.map((o) => o.text),
+          correct: shuffledOptions.findIndex((o) => o.isCorrect)
+        };
+      });
+
+      return fisherYatesShuffle(pickedQuestions);
+    }
+
+    /**
+     * =========================================================================
+     * 6. نظام الجدولة الزمنية (فتح وإغلاق الرابط للصف)
+     * =========================================================================
+     */
+    function toLocalDatetimeInputValue(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function formatArabicDateTime(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString('ar-EG', {
+        weekday: 'short',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function formatDurationHMS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function evaluateScheduleGate() {
+      const cfg = state.config;
+      if (!cfg.scheduleEnabled || (!cfg.windowStart && !cfg.windowEnd)) {
+        return { status: 'OPEN' };
+      }
+
+      const now = Date.now();
+      const startMs = cfg.windowStart ? new Date(cfg.windowStart).getTime() : null;
+      const endMs = cfg.windowEnd ? new Date(cfg.windowEnd).getTime() : null;
+
+      if (startMs && !isNaN(startMs) && now < startMs) {
+        return { status: 'BEFORE_OPEN', startMs, endMs };
+      }
+      if (endMs && !isNaN(endMs) && now >= endMs) {
+        return { status: 'CLOSED', startMs, endMs };
+      }
+      return { status: 'OPEN', startMs, endMs };
+    }
+
+    function enforceScheduleGate() {
+      const gate = evaluateScheduleGate();
+      const waitScreen = document.getElementById('gateWaitScreen');
+      const closedScreen = document.getElementById('gateClosedScreen');
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      const examScreen = document.getElementById('examScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      if (state.finished) {
+        waitScreen.classList.add('hidden');
+        closedScreen.classList.add('hidden');
+        return;
+      }
+
+      if (gate.status === 'BEFORE_OPEN') {
+        welcomeScreen.classList.add('hidden');
+        examScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        closedScreen.classList.add('hidden');
+        waitScreen.classList.remove('hidden');
+
+        document.getElementById('gateOpenTimeLabel').textContent =
+          `موعد الفتح المحدد: ${formatArabicDateTime(state.config.windowStart)}`;
+        document.getElementById('gateWaitCountdown').textContent =
+          formatDurationHMS(gate.startMs - Date.now());
+        document.getElementById('gateWindowRangeLabel').textContent =
+          state.config.windowEnd ? `يُغلق الرابط تلقائياً في: ${formatArabicDateTime(state.config.windowEnd)}` : '';
+        return;
+      }
+
+      if (gate.status === 'CLOSED') {
+        if (state.started && !state.finished) {
+          completeExam('إغلاق تلقائي لانتهاء الفترة الزمنية المحددة للصف');
+          return;
+        }
+        welcomeScreen.classList.add('hidden');
+        examScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        waitScreen.classList.add('hidden');
+        closedScreen.classList.remove('hidden');
+
+        const startTxt = state.config.windowStart ? `من ${formatArabicDateTime(state.config.windowStart)} ` : '';
+        const endTxt = state.config.windowEnd ? `إلى ${formatArabicDateTime(state.config.windowEnd)}` : '';
+        document.getElementById('gateClosedRangeLabel').textContent = `الفترة المحددة كانت: ${startTxt}${endTxt}`;
+        return;
+      }
+
+      waitScreen.classList.add('hidden');
+      closedScreen.classList.add('hidden');
+      if (!state.started && !state.finished) {
+        welcomeScreen.classList.remove('hidden');
+      }
+
+      const banner = document.getElementById('welcomeScheduleBanner');
+      if (state.config.scheduleEnabled && (gate.startMs || gate.endMs)) {
+        banner.classList.remove('hidden');
+        const startStr = gate.startMs ? formatArabicDateTime(state.config.windowStart) : 'الآن';
+        const endStr = gate.endMs ? formatArabicDateTime(state.config.windowEnd) : 'مفتوح';
+        document.getElementById('welcomeScheduleText').textContent = ` من ${startStr} حتى ${endStr}`;
+        if (gate.endMs) {
+          document.getElementById('welcomeWindowCountdown').textContent =
+            `متبقي لإغلاق الرابط: ${formatDurationHMS(gate.endMs - Date.now())}`;
+        } else {
+          document.getElementById('welcomeWindowCountdown').textContent = '';
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function startScheduleMonitor() {
+      if (state.gateIntervalId) clearInterval(state.gateIntervalId);
+      enforceScheduleGate();
+      state.gateIntervalId = setInterval(enforceScheduleGate, 1000);
+    }
+
+    /**
+     * =========================================================================
+     * 7. تحديث الواجهة والخريطة التفاعلية
+     * =========================================================================
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 4200);
+    }
+
+    function syncWelcomeScreen() {
+      document.getElementById('headerTitleText').textContent = state.config.examTitle;
+      document.getElementById('welcomeMainHeading').textContent = state.config.examTitle;
+      document.getElementById('welcomeInstructionsText').textContent = state.config.instructions;
+      document.getElementById('infoTotalQuestions').textContent = `${QUESTION_ITEMS_POOL.length} سؤالاً`;
+      document.getElementById('infoDurationMinutes').textContent = `${state.config.durationMinutes} دقيقة`;
+
+      if (EMBEDDED_TEACHER_CONFIG) {
+        document.getElementById('lockedExamBadge').classList.remove('hidden');
+      }
+      if ((state.config.cloudSyncUrl || '').trim()) {
+        document.getElementById('cloudHeaderBadge').classList.remove('hidden');
+      } else {
+        document.getElementById('cloudHeaderBadge').classList.add('hidden');
+      }
+      enforceScheduleGate();
+    }
+
+    function initInteractiveMap() {
+      const layer = document.getElementById('mapMarkersLayer');
+      const btnsWrap = document.getElementById('mapMarkerButtons');
+      layer.innerHTML = '';
+      btnsWrap.innerHTML = '';
+
+      MAP_MARKERS.forEach((m) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'marker-group');
+        g.setAttribute('data-marker-id', m.id);
+        g.setAttribute('transform', `translate(${m.x}, ${m.y})`);
+
+        const fillCol = m.category.includes('مضيق') || m.category.includes('قناة') ? '#e11d48'
+                      : m.category.includes('جزيرة') ? '#d97706'
+                      : '#0369a1';
+
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ring.setAttribute('class', 'outer-ring');
+        ring.setAttribute('r', '13');
+        ring.setAttribute('fill', fillCol);
+        ring.setAttribute('stroke', '#ffffff');
+        ring.setAttribute('stroke-width', '2');
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('y', '4');
+        label.setAttribute('fill', '#ffffff');
+        label.setAttribute('font-size', '11');
+        label.setAttribute('font-weight', '900');
+        label.setAttribute('text-anchor', 'middle');
+        label.textContent = m.num;
+
+        g.appendChild(ring);
+        g.appendChild(label);
+        g.addEventListener('click', () => selectMapMarker(m.id));
+        layer.appendChild(g);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'marker-pill-btn';
+        pill.setAttribute('data-pill-id', m.id);
+        pill.textContent = `${m.num}. ${m.title}`;
+        pill.addEventListener('click', () => selectMapMarker(m.id));
+        btnsWrap.appendChild(pill);
+      });
+
+      selectMapMarker('gibraltar');
+    }
+
+    function selectMapMarker(id) {
+      const m = MAP_MARKERS.find((item) => item.id === id);
+      if (!m) return;
+
+      document.querySelectorAll('.marker-group').forEach((el) => {
+        el.classList.toggle('selected', el.getAttribute('data-marker-id') === id);
+      });
+      document.querySelectorAll('.marker-pill-btn').forEach((el) => {
+        el.classList.toggle('active', el.getAttribute('data-pill-id') === id);
+      });
+
+      document.getElementById('markerNumLabel').textContent = `المعلم رقم ${m.num}`;
+      document.getElementById('markerCategoryLabel').textContent = m.category;
+      document.getElementById('markerTitleLabel').textContent = m.title;
+      document.getElementById('markerLocationLabel').textContent = m.location;
+      document.getElementById('markerDescLabel').textContent = m.desc;
+    }
+
+    /**
+     * =========================================================================
+     * 8. تشغيل الاختبار وعرض الأسئلة المبعثرة وحساب النتيجة
+     * =========================================================================
+     */
+    function startStudentExam(name, studentClass) {
+      const gate = evaluateScheduleGate();
+      if (gate.status !== 'OPEN') {
+        enforceScheduleGate();
+        return;
+      }
+
+      if (hasAlreadySubmitted(name, studentClass)) {
+        showToast('تنبيه: تم تسجيل محاولة سابقة لهذا الاسم في نفس الصف. يُسمح بمحاولة واحدة فقط لكل طالب.');
+        return;
+      }
+
+      state.studentName = name.trim().replace(/\s+/g, ' ');
+      state.studentClass = studentClass;
+      state.questions = buildUniqueRandomizedExam();
+      state.answers = {};
+      state.violations = 0;
+      state.violationLogs = [];
+      state.lastViolationTs = 0;
+      state.winW = window.innerWidth;
+      state.winH = window.innerHeight;
+      state.started = true;
+      state.finished = false;
+      state.startTime = Date.now();
+
+      let allowedSec = (Number(state.config.durationMinutes) || 25) * 60;
+      if (gate.endMs) {
+        const untilCloseSec = Math.max(5, Math.floor((gate.endMs - Date.now()) / 1000));
+        allowedSec = Math.min(allowedSec, untilCloseSec);
+      }
+      state.secondsLeft = allowedSec;
+
+      state.sessionCode = sha256Pure(`${state.studentName}|${Date.now()}|${secureRandomInt(999999)}`).slice(0, 6).toUpperCase();
+
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+
+      document.getElementById('chipStudentName').textContent = `الطالب: ${state.studentName}`;
+      document.getElementById('chipStudentClass').textContent = `الصف: ${state.studentClass}`;
+      document.getElementById('chipSessionSeed').textContent = `جلسة #${state.sessionCode}`;
+
+      document.getElementById('sessionCodeBadge').textContent = `🔑 جلسة #${state.sessionCode}`;
+      document.getElementById('sessionCodeBadge').classList.remove('hidden');
+      document.getElementById('timerHeaderBadge').classList.remove('hidden');
+      document.getElementById('violationHeaderBadge').classList.remove('hidden');
+      document.getElementById('violationCountText').textContent = '0/3';
+
+      renderNavGrid();
+      renderRandomizedQuestions();
+      updateExamProgress();
+      runCountdown();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+      state.questions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `nav_${idx}`;
+        btn.className = 'q-nav-btn';
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => {
+          document.getElementById(`card_${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderRandomizedQuestions() {
+      const container = document.getElementById('examQuestionsContainer');
+      container.innerHTML = '';
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      const secCard = document.createElement('div');
+      secCard.className = 'section-card';
+
+      const head = document.createElement('div');
+      head.className = 'section-header';
+      head.innerHTML = `<h2>أسئلة الاختبار (${state.questions.length} سؤالاً بترتيب عشوائي فريد)</h2><p>اختر الإجابة الصحيحة لكل سؤال. تشمل الأسئلة الخريطة التفاعلية، مقارنة الشمال والجنوب، ألغاز التضاريس (مَن أنا؟)، ودور الأمواج وكواسر الأمواج.</p>`;
+      secCard.appendChild(head);
+
+      state.questions.forEach((q, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-item';
+        qDiv.id = `card_${idx}`;
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'question-title';
+        const tagClass = q.isRiddle ? 'q-topic-tag riddle-tag' : 'q-topic-tag';
+        titleDiv.innerHTML = `<span class="q-num-badge">س ${idx + 1}</span><span class="${tagClass}">${q.section}</span><span>${q.question}</span>`;
+        qDiv.appendChild(titleDiv);
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'options-grid';
+
+        q.options.forEach((optText, optIdx) => {
+          const label = document.createElement('label');
+          label.className = 'option-label';
+          label.setAttribute('data-q-group', `q_${idx}`);
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `radio_${idx}`;
+          radio.value = optIdx;
+
+          radio.addEventListener('change', () => {
+            state.answers[idx] = optIdx;
+            document.querySelectorAll(`[data-q-group="q_${idx}"]`).forEach((el) => el.classList.remove('checked'));
+            label.classList.add('checked');
+            updateExamProgress();
+          });
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = letters[optIdx] || (optIdx + 1);
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          optsGrid.appendChild(label);
+        });
+
+        qDiv.appendChild(optsGrid);
+        secCard.appendChild(qDiv);
+      });
+
+      container.appendChild(secCard);
+    }
+
+    function updateExamProgress() {
+      const total = state.questions.length;
+      const done = Object.keys(state.answers).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('answeredProgressText').textContent = `تمت الإجابة على ${done} من ${total}`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      state.questions.forEach((_, idx) => {
+        const navBtn = document.getElementById(`nav_${idx}`);
+        if (navBtn && state.answers[idx] !== undefined) {
+          navBtn.classList.add('answered');
+        }
+      });
+
+      const left = total - done;
+      const hint = document.getElementById('remainingQuestionsHint');
+      if (left === 0) {
+        hint.textContent = 'أحسنت! أجبت على جميع الأسئلة، يمكنك تسليم الاختبار الآن.';
+        hint.style.color = '#047857';
+        hint.style.fontWeight = '800';
+      } else {
+        hint.textContent = `يتبقى ${left} سؤال لم تتم الإجابة عليه بعد.`;
+        hint.style.color = 'var(--slate-600)';
+        hint.style.fontWeight = '400';
+      }
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function runCountdown() {
+      if (state.timerId) clearInterval(state.timerId);
+      const timerBadge = document.getElementById('timerHeaderBadge');
+      const timerText = document.getElementById('timerText');
+      timerBadge.classList.remove('danger');
+      timerText.textContent = formatMMSS(state.secondsLeft);
+
+      state.timerId = setInterval(() => {
+        if (!state.started || state.finished) {
+          clearInterval(state.timerId);
+          return;
+        }
+        state.secondsLeft -= 1;
+        if (state.secondsLeft <= 0) {
+          timerText.textContent = '00:00';
+          clearInterval(state.timerId);
+          completeExam('انتهاء الوقت المحدد للاختبار تلقائياً');
+          return;
+        }
+        timerText.textContent = formatMMSS(state.secondsLeft);
+        if (state.secondsLeft <= 60) {
+          timerBadge.classList.add('danger');
+        }
+      }, 1000);
+    }
+
+    /**
+     * =========================================================================
+     * 9. نظام مكافحة الغش
+     * =========================================================================
+     */
+    function registerViolation(reasonText) {
+      if (!state.started || state.finished) return;
+      const now = Date.now();
+      if (now - state.lastViolationTs < 1500) return;
+      state.lastViolationTs = now;
+
+      state.violations += 1;
+      const ts = new Date().toLocaleTimeString('ar-EG');
+      state.violationLogs.push(`[${ts}] ${reasonText}`);
+
+      document.getElementById('violationCountText').textContent = `${state.violations}/3`;
+
+      if (state.violations >= 3) {
+        document.getElementById('cheatWarningOverlay').classList.add('hidden');
+        completeExam('تسليم تلقائي بسبب بلوغ الحد الأقصى من المخالفات (3 مخالفات)');
+        return;
+      }
+
+      document.getElementById('cheatWarningDetail').textContent =
+        `رصد النظام: ${reasonText}. يُمنع مغادرة نافذة الاختبار أو فتح تطبيقات خارجية أثناء الحل.`;
+      document.getElementById('cheatWarningCounterText').textContent = `المخالفة رقم ${state.violations} من 3`;
+      document.getElementById('cheatWarningOverlay').classList.remove('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * 10. تسليم الاختبار وإرسال العلامة تلقائياً إلى السحابة
+     * =========================================================================
+     */
+    function completeExam(submitReason = 'تسليم يدوي') {
+      if (state.finished) return;
+      state.finished = true;
+      state.started = false;
+      if (state.timerId) clearInterval(state.timerId);
+      document.getElementById('cheatWarningOverlay').classList.add('hidden');
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const total = state.questions.length;
+      let correctCount = 0;
+
+      const detailedAnswersForTeacher = state.questions.map((q, idx) => {
+        const userAnsIdx = state.answers[idx];
+        const isOk = userAnsIdx === q.correct;
+        if (isOk) correctCount += 1;
+        return {
+          qNum: idx + 1,
+          section: q.section,
+          question: q.question,
+          studentAnswer: userAnsIdx !== undefined ? q.options[userAnsIdx] : 'لم تتم الإجابة',
+          correctAnswer: q.options[q.correct],
+          isCorrect: isOk
+        };
+      });
+
+      const wrongCount = total - correctCount;
+      const score100 = Math.round((correctCount / total) * 100);
+      const passed = score100 >= 60;
+      const verifyCode = sha256Pure(`${state.studentName}|${state.studentClass}|${state.sessionCode}|${score100}|${state.violations}`).slice(0, 10).toUpperCase();
+
+      const report = {
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        sessionCode: state.sessionCode,
+        score100,
+        correctCount,
+        wrongCount,
+        total,
+        passed,
+        elapsed: formatMMSS(elapsedSec),
+        violations: state.violations,
+        violationLogs: [...state.violationLogs],
+        detailedAnswers: detailedAnswersForTeacher,
+        verifyCode,
+        submitReason,
+        dateStr: new Date().toLocaleString('ar-EG')
+      };
+
+      state.logs.unshift(report);
+      state.lastReport = report;
+      saveLogs();
+
+      // إزالة أسئلة الاختبار من واجهة الطالب بالكامل بعد التسليم لحمايتها من النسخ أو الفحص
+      document.getElementById('examQuestionsContainer').innerHTML = '';
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('timerHeaderBadge').classList.add('hidden');
+      document.getElementById('violationHeaderBadge').classList.add('hidden');
+      document.getElementById('sessionCodeBadge').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const passBadge = document.getElementById('resultPassBadge');
+      if (passed) {
+        passBadge.textContent = '🎉 ناجح ومجتاز للاختبار';
+        passBadge.style.background = '#d1fae5';
+        passBadge.style.color = '#065f46';
+      } else {
+        passBadge.textContent = '📌 بحاجة إلى مراجعة إضافية';
+        passBadge.style.background = '#fef3c7';
+        passBadge.style.color = '#92400e';
+      }
+
+      document.getElementById('resultSessionTag').textContent = `جلسة #${report.sessionCode}`;
+      document.getElementById('resultStudentDetails').textContent =
+        `الطالب: ${report.studentName} • الصف: ${report.studentClass} • وقت التسليم: ${report.dateStr}`;
+      document.getElementById('resultVerifyCode').textContent = `رمز التحقق الرقمي: #${report.verifyCode}`;
+      document.getElementById('resultFinalScore').textContent = `${score100} / 100`;
+      document.getElementById('resultCorrectFraction').textContent = `${correctCount} من ${total}`;
+
+      document.getElementById('resStatCorrect').textContent = `${correctCount} سؤال`;
+      document.getElementById('resStatWrong').textContent = `${wrongCount} سؤال`;
+      document.getElementById('resStatTime').textContent = report.elapsed;
+      document.getElementById('resStatViolations').textContent = `${report.violations} مخالفة`;
+
+      // إرسال النتيجة تلقائياً إلى Google Sheets إن كان مفعّلاً
+      pushReportToCloud(report, true);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =========================================================================
+     * 11. نافذة إعدادات ومتابعة المعلم وتصدير النسخة المستقلة المقفلة
+     * =========================================================================
+     */
+    function openTeacherModal(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const modal = document.getElementById('teacherModal');
+      modal.classList.remove('hidden');
+      document.getElementById('teacherLoginError').classList.add('hidden');
+
+      if (state.teacherUnlocked) {
+        document.getElementById('teacherLoginSection').classList.add('hidden');
+        document.getElementById('teacherPanelSection').classList.remove('hidden');
+        populateConfigForm();
+        renderTeacherLogs();
+        if ((state.config.cloudSyncUrl || '').trim()) {
+          fetchCloudLogsForTeacher(true);
+        }
+      } else {
+        document.getElementById('teacherLoginSection').classList.remove('hidden');
+        document.getElementById('teacherPanelSection').classList.add('hidden');
+        const pwdInp = document.getElementById('teacherPasswordInput');
+        pwdInp.value = '';
+        pwdInp.type = 'password';
+        setTimeout(() => pwdInp.focus(), 50);
+      }
+    }
+
+    function closeTeacherModal(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      document.getElementById('teacherModal').classList.add('hidden');
+    }
+
+    function populateConfigForm() {
+      document.getElementById('cfgScheduleEnabled').checked = Boolean(state.config.scheduleEnabled);
+      document.getElementById('cfgWindowStart').value = state.config.windowStart || '';
+      document.getElementById('cfgWindowEnd').value = state.config.windowEnd || '';
+      document.getElementById('cfgDuration').value = state.config.durationMinutes;
+      document.getElementById('cfgWhatsappPhone').value = state.config.whatsappPhone || '';
+      document.getElementById('cfgInstructions').value = state.config.instructions;
+      document.getElementById('cfgCloudSyncUrl').value = state.config.cloudSyncUrl || '';
+      document.getElementById('cfgNewPassword').value = '';
+    }
+
+    function renderTeacherLogs() {
+      const tbody = document.getElementById('teacherLogsTableBody');
+      const grid = document.getElementById('teacherSummaryGrid');
+      const list = getCombinedLogs();
+
+      const count = list.length;
+      const avg = count > 0 ? Math.round(list.reduce((sum, item) => sum + (Number(item.score100) || 0), 0) / count) : 0;
+      const passedCount = list.filter((item) => (Number(item.score100) || 0) >= 60).length;
+      const violationsSum = list.reduce((sum, item) => sum + (Number(item.violations) || 0), 0);
+
+      grid.innerHTML = `
+        <div class="stat-box"><div class="label">عدد الطلاب</div><div class="val">${count}</div></div>
+        <div class="stat-box"><div class="label">متوسط العلامات</div><div class="val">${avg} / 100</div></div>
+        <div class="stat-box"><div class="label">الناجحون</div><div class="val" style="color:#047857;">${passedCount}</div></div>
+        <div class="stat-box"><div class="label">إجمالي المخالفات</div><div class="val" style="color:#be123c;">${violationsSum}</div></div>
+      `;
+
+      tbody.innerHTML = '';
+      if (count === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748b; font-weight:700;">لا توجد محاولات مسجلة بعد.</td></tr>`;
+        return;
+      }
+
+      list.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        const hasDetails = Array.isArray(r.detailedAnswers) && r.detailedAnswers.length > 0;
+        tr.innerHTML = `
+          <td style="font-weight:800;">${r.studentName}</td>
+          <td style="font-weight:700; color:#0f766e;">${r.studentClass}</td>
+          <td style="font-weight:900; color:#0369a1;">${r.score100} / 100</td>
+          <td style="font-family:monospace;">${r.elapsed || '-'}</td>
+          <td style="font-weight:800; color:${(r.violations || 0) > 0 ? '#be123c' : '#475569'};">${r.violations || 0}</td>
+          <td style="font-family:monospace; font-weight:800;">#${r.sessionCode || r.verifyCode || '-'}</td>
+          <td style="font-size:0.76rem; color:#64748b;">${r.dateStr || '-'}</td>
+          <td>${hasDetails ? `<button type="button" class="btn btn-outline btn-sm" onclick="viewStudentDetailForTeacher(${idx})">عرض الإجابات</button>` : '<span style="font-size:0.74rem; color:#64748b;">ملخص</span>'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function viewStudentDetailForTeacher(logIndex) {
+      const list = getCombinedLogs();
+      const r = list[logIndex];
+      if (!r) return;
+      const box = document.getElementById('teacherStudentDetailBox');
+      box.classList.remove('hidden');
+
+      document.getElementById('detailStudentHeader').textContent =
+        `تقرير الطالب: ${r.studentName} (${r.studentClass}) — العلامة: ${r.score100}/100`;
+
+      const violDiv = document.getElementById('detailStudentViolations');
+      if (r.violationLogs && r.violationLogs.length > 0) {
+        violDiv.textContent = `🚨 سجل المخالفات (${r.violations}): ${r.violationLogs.join(' | ')}`;
+        violDiv.style.color = '#be123c';
+      } else {
+        violDiv.textContent = '✅ لم تُسجّل أي مخالفات نزاهة لهذا الطالب.';
+        violDiv.style.color = '#047857';
+      }
+
+      const tbody = document.getElementById('detailStudentAnswersBody');
+      tbody.innerHTML = '';
+      (r.detailedAnswers || []).forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = item.isCorrect ? 'row-ok' : 'row-bad';
+        tr.innerHTML = `
+          <td style="font-weight:900;">${item.qNum}</td>
+          <td style="font-size:0.76rem; color:#475569;">${item.section || '-'}</td>
+          <td>${item.question}</td>
+          <td style="font-weight:700; color:${item.isCorrect ? '#047857' : '#be123c'};">${item.studentAnswer}</td>
+          <td style="font-weight:800; color:#065f46;">${item.correctAnswer}</td>
+          <td style="font-weight:900;">${item.isCorrect ? '✓' : '✕'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function exportStandaloneLockedFile() {
+      const configToEmbed = {
+        examTitle: state.config.examTitle,
+        instructions: state.config.instructions,
+        durationMinutes: state.config.durationMinutes,
+        scheduleEnabled: state.config.scheduleEnabled,
+        windowStart: state.config.windowStart,
+        windowEnd: state.config.windowEnd,
+        whatsappPhone: state.config.whatsappPhone,
+        cloudSyncUrl: (document.getElementById('cfgCloudSyncUrl')?.value || state.config.cloudSyncUrl || '').trim(),
+        passwordHash: state.config.passwordHash
+      };
+
+      state.config.cloudSyncUrl = configToEmbed.cloudSyncUrl;
+      saveConfig();
+      syncWelcomeScreen();
+
+      const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawDoc, 'text/html');
+
+      doc.getElementById('teacherModal')?.classList.add('hidden');
+      doc.getElementById('teacherPanelSection')?.classList.add('hidden');
+      doc.getElementById('teacherLoginSection')?.classList.remove('hidden');
+      doc.getElementById('examScreen')?.classList.add('hidden');
+      doc.getElementById('resultScreen')?.classList.add('hidden');
+      doc.getElementById('gateWaitScreen')?.classList.add('hidden');
+      doc.getElementById('gateClosedScreen')?.classList.add('hidden');
+      doc.getElementById('welcomeScreen')?.classList.remove('hidden');
+      doc.getElementById('cheatWarningOverlay')?.classList.add('hidden');
+      doc.getElementById('toastBox')?.classList.add('hidden');
+
+      const examContainer = doc.getElementById('examQuestionsContainer');
+      if (examContainer) examContainer.innerHTML = '';
+
+      const pwdInput = doc.getElementById('teacherPasswordInput');
+      if (pwdInput) pwdInput.setAttribute('value', '');
+      const newPwdInput = doc.getElementById('cfgNewPassword');
+      if (newPwdInput) newPwdInput.setAttribute('value', '');
+
+      let finalHtml = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+      const safeJson = JSON.stringify(configToEmbed).replace(/<\/script>/gi, '<\\/script>');
+      finalHtml = finalHtml.replace(
+        /const EMBEDDED_TEACHER_CONFIG = [\s\S]*?;/,
+        `const EMBEDDED_TEACHER_CONFIG = ${safeJson};`
+      );
+
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mediterranean-geography-exam.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('تم تصدير النسخة المستقلة والمغلقة (mediterranean-geography-exam.html) لرفعها على Netlify!');
+    }
+
+    /**
+     * =========================================================================
+     * 12. تهيئة الأحداث عند تحميل الصفحة
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      syncWelcomeScreen();
+      initInteractiveMap();
+      startScheduleMonitor();
+      flushPendingCloudQueue();
+
+      window.addEventListener('online', () => {
+        flushPendingCloudQueue();
+      });
+
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {
+            showToast('المتصفح لم يسمح بتفعيل ملء الشاشة تلقائياً.');
+          });
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      document.getElementById('studentStartForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('studentFullName').value;
+        const classVal = document.getElementById('studentClassSelect').value;
+        if (!nameVal.trim() || !classVal) {
+          showToast('يرجى إدخال الاسم الكامل واختيار الصف من القائمة.');
+          return;
+        }
+        startStudentExam(nameVal, classVal);
+      });
+
+      document.getElementById('submitExamBtn').addEventListener('click', () => {
+        completeExam('تسليم يدوي بواسطة الطالب');
+      });
+
+      document.getElementById('retryCloudSyncBtn').addEventListener('click', () => {
+        if (state.lastReport) {
+          pushReportToCloud(state.lastReport, true);
+        }
+      });
+
+      document.getElementById('acknowledgeCheatBtn').addEventListener('click', () => {
+        document.getElementById('cheatWarningOverlay').classList.add('hidden');
+      });
+
+      document.getElementById('backToHomeBtn').addEventListener('click', () => {
+        state.finished = false;
+        state.started = false;
+        document.getElementById('resultScreen').classList.add('hidden');
+        document.getElementById('studentFullName').value = '';
+        document.getElementById('studentClassSelect').selectedIndex = 0;
+        enforceScheduleGate();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+        const r = state.lastReport;
+        if (!r) return;
+        const msgLines = [
+          `📋 *نتيجة اختبار الجغرافيا – حوض البحر الأبيض المتوسط*`,
+          `• *اسم الطالب:* ${r.studentName}`,
+          `• *الصف:* ${r.studentClass}`,
+          `• *العلامة النهائية:* *${r.score100} / 100*`,
+          `• *الإجابات الصحيحة:* ${r.correctCount} من ${r.total}`,
+          `• *الوقت المستغرق:* ${r.elapsed}`,
+          `• *مخالفات النزاهة:* ${r.violations}`,
+          `• *رمز الجلسة والتحقق:* #${r.sessionCode}-${r.verifyCode}`
+        ];
+        const cleanPhone = (state.config.whatsappPhone || '').replace(/[^\d]/g, '');
+        const waBase = cleanPhone ? `https://wa.me/${cleanPhone}` : 'https://wa.me/';
+        window.open(`${waBase}?text=${encodeURIComponent(msgLines.join('\n'))}`, '_blank', 'noopener');
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          registerViolation('مغادرة تبويب الاختبار أو فتح تطبيق آخر');
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        registerViolation('فقدان التركيز عن نافذة الاختبار (الانتقال لنافذة خارجية)');
+      });
+
+      window.addEventListener('resize', () => {
+        if (!state.started || state.finished) return;
+        const dw = Math.abs(window.innerWidth - state.winW);
+        const dh = Math.abs(window.innerHeight - state.winH);
+        if (dw > 160 || dh > 220) {
+          state.winW = window.innerWidth;
+          state.winH = window.innerHeight;
+          registerViolation('تغيير مفاجئ في حجم الشاشة (محاولة تفعيل تقسيم الشاشة)');
+        }
+      });
+
+      document.addEventListener('copy', (e) => {
+        if (state.started && !state.finished) {
+          e.preventDefault();
+          registerViolation('محاولة نسخ نص من الأسئلة');
+        }
+      });
+
+      document.addEventListener('paste', (e) => {
+        if (state.started && !state.finished) {
+          e.preventDefault();
+          registerViolation('محاولة لصق نص خارجي أثناء الاختبار');
+        }
+      });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (state.started && !state.finished) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.started || state.finished) return;
+        if (
+          e.key === 'PrintScreen' ||
+          e.key === 'F12' ||
+          (e.ctrlKey && ['c', 'v', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase()))
+        ) {
+          e.preventDefault();
+          registerViolation('استخدام اختصار لوحة مفاتيح محظور أثناء الاختبار');
+        }
+      });
+
+      document.getElementById('teacherModal').addEventListener('click', (e) => {
+        if (e.target.id === 'teacherModal') closeTeacherModal(e);
+      });
+
+      document.getElementById('togglePwdBtn').addEventListener('click', () => {
+        const inp = document.getElementById('teacherPasswordInput');
+        const btn = document.getElementById('togglePwdBtn');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.textContent = inp.type === 'password' ? 'إظهار' : 'إخفاء';
+      });
+
+      document.getElementById('teacherLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('teacherPasswordInput').value.trim();
+        const enteredHash = await computeSha256(entered);
+        if (enteredHash === state.config.passwordHash) {
+          state.teacherUnlocked = true;
+          document.getElementById('teacherLoginSection').classList.add('hidden');
+          document.getElementById('teacherPanelSection').classList.remove('hidden');
+          populateConfigForm();
+          renderTeacherLogs();
+          if ((state.config.cloudSyncUrl || '').trim()) {
+            fetchCloudLogsForTeacher(true);
+          }
+        } else {
+          document.getElementById('teacherLoginError').classList.remove('hidden');
+        }
+      });
+
+      function activateTeacherTab(tabName) {
+        document.getElementById('tabConfigBtn').classList.toggle('active', tabName === 'config');
+        document.getElementById('tabCloudBtn').classList.toggle('active', tabName === 'cloud');
+        document.getElementById('tabLogsBtn').classList.toggle('active', tabName === 'logs');
+
+        document.getElementById('teacherConfigTab').classList.toggle('hidden', tabName !== 'config');
+        document.getElementById('teacherCloudTab').classList.toggle('hidden', tabName !== 'cloud');
+        document.getElementById('teacherLogsTab').classList.toggle('hidden', tabName !== 'logs');
+      }
+
+      document.getElementById('tabConfigBtn').addEventListener('click', () => activateTeacherTab('config'));
+      document.getElementById('tabCloudBtn').addEventListener('click', () => activateTeacherTab('cloud'));
+      document.getElementById('tabLogsBtn').addEventListener('click', () => {
+        activateTeacherTab('logs');
+        renderTeacherLogs();
+        if ((state.config.cloudSyncUrl || '').trim()) {
+          fetchCloudLogsForTeacher(true);
+        }
+      });
+
+      document.getElementById('presetOpen1HourBtn').addEventListener('click', () => {
+        const now = new Date();
+        const end = new Date(now.getTime() + 60 * 60 * 1000);
+        document.getElementById('cfgScheduleEnabled').checked = true;
+        document.getElementById('cfgWindowStart').value = toLocalDatetimeInputValue(now);
+        document.getElementById('cfgWindowEnd').value = toLocalDatetimeInputValue(end);
+      });
+
+      document.getElementById('presetOpen2HoursBtn').addEventListener('click', () => {
+        const now = new Date();
+        const end = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+        document.getElementById('cfgScheduleEnabled').checked = true;
+        document.getElementById('cfgWindowStart').value = toLocalDatetimeInputValue(now);
+        document.getElementById('cfgWindowEnd').value = toLocalDatetimeInputValue(end);
+      });
+
+      document.getElementById('presetToday5to6Btn').addEventListener('click', () => {
+        const start = new Date();
+        start.setHours(17, 0, 0, 0);
+        const end = new Date();
+        end.setHours(18, 0, 0, 0);
+        document.getElementById('cfgScheduleEnabled').checked = true;
+        document.getElementById('cfgWindowStart').value = toLocalDatetimeInputValue(start);
+        document.getElementById('cfgWindowEnd').value = toLocalDatetimeInputValue(end);
+      });
+
+      document.getElementById('presetDur25Btn').addEventListener('click', () => {
+        document.getElementById('cfgDuration').value = 25;
+      });
+
+      document.getElementById('presetDur30Btn').addEventListener('click', () => {
+        document.getElementById('cfgDuration').value = 30;
+      });
+
+      document.getElementById('genStrongPasswordBtn').addEventListener('click', () => {
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$%';
+        let gen = '';
+        for (let i = 0; i < 10; i++) {
+          gen += alphabet[secureRandomInt(alphabet.length)];
+        }
+        document.getElementById('cfgNewPassword').value = gen;
+        showToast('تم توليد كلمة مرور قوية! احتفظ بها ثم اضغط حفظ الإعدادات.');
+      });
+
+      document.getElementById('saveConfigBtn').addEventListener('click', async () => {
+        const schedEnabled = document.getElementById('cfgScheduleEnabled').checked;
+        const winStart = document.getElementById('cfgWindowStart').value;
+        const winEnd = document.getElementById('cfgWindowEnd').value;
+
+        if (schedEnabled && winStart && winEnd && new Date(winEnd).getTime() <= new Date(winStart).getTime()) {
+          showToast('خطأ: يجب أن يكون وقت إغلاق الرابط بعد وقت الفتح.');
+          return;
+        }
+
+        const newPwd = document.getElementById('cfgNewPassword').value.trim();
+        if (newPwd) {
+          state.config.passwordHash = await computeSha256(newPwd);
+        }
+
+        state.config.scheduleEnabled = schedEnabled;
+        state.config.windowStart = winStart;
+        state.config.windowEnd = winEnd;
+        state.config.durationMinutes = Math.max(5, Math.min(120, Number(document.getElementById('cfgDuration').value) || 25));
+        state.config.whatsappPhone = document.getElementById('cfgWhatsappPhone').value.trim();
+        state.config.instructions = document.getElementById('cfgInstructions').value.trim() || DEFAULT_CONFIG.instructions;
+        state.config.cloudSyncUrl = document.getElementById('cfgCloudSyncUrl').value.trim();
+
+        saveConfig();
+        syncWelcomeScreen();
+        document.getElementById('cfgNewPassword').value = '';
+        showToast('تم حفظ الإعدادات بنجاح!');
+      });
+
+      document.getElementById('saveCloudUrlBtn').addEventListener('click', () => {
+        state.config.cloudSyncUrl = document.getElementById('cfgCloudSyncUrl').value.trim();
+        saveConfig();
+        syncWelcomeScreen();
+        showToast('تم حفظ رابط Google Sheets بنجاح!');
+      });
+
+      document.getElementById('testCloudSyncBtn').addEventListener('click', () => {
+        state.config.cloudSyncUrl = document.getElementById('cfgCloudSyncUrl').value.trim();
+        saveConfig();
+        syncWelcomeScreen();
+        fetchCloudLogsForTeacher(false);
+      });
+
+      document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
+        const box = document.getElementById('appsScriptTemplateBox');
+        box.select();
+        box.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ كود Google Apps Script! الصقه في محرر Apps Script.');
+        } catch (e) {
+          showToast('يرجى تحديد الكود ونسخه يدوياً.');
+        }
+      });
+
+      document.getElementById('exportLockedHtmlBtn').addEventListener('click', exportStandaloneLockedFile);
+      document.getElementById('exportLockedHtmlFromCloudBtn').addEventListener('click', exportStandaloneLockedFile);
+
+      document.getElementById('refreshCloudLogsBtn').addEventListener('click', () => {
+        fetchCloudLogsForTeacher(false);
+      });
+
+      document.getElementById('exportLogsCsvBtn').addEventListener('click', () => {
+        const list = getCombinedLogs();
+        if (!list.length) {
+          showToast('لا توجد نتائج لتصديرها.');
+          return;
+        }
+        const headers = ['اسم الطالب', 'الصف', 'العلامة من 100', 'الصحيحة', 'الوقت', 'المخالفات', 'رمز الجلسة والتحقق', 'التاريخ'];
+        const rows = list.map((r) => [
+          `"${r.studentName}"`, `"${r.studentClass}"`,
+          r.score100, `${r.correctCount || 0}/${r.total || 30}`, r.elapsed || '-', r.violations || 0, `#${r.sessionCode || ''}-${r.verifyCode || ''}`, `"${r.dateStr || ''}"`
+        ]);
+        const csv = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'نتائج_اختبار_الجغرافيا_الصف_الخامس.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('clearLogsBtn').addEventListener('click', () => {
+        state.logs = [];
+        saveLogs();
+        renderTeacherLogs();
+        document.getElementById('teacherStudentDetailBox').classList.add('hidden');
+        showToast('تم مسح السجل المحلي.');
+      });
+    });
+  </script>
+</body>
+</html>
